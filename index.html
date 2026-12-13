@@ -1,0 +1,487 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090914">
+<title>SPORTR — Beyond The Ordinary</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Orbitron:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --bg:#090914;
+ --panel:#111121;
+ --purple:#a855f7;
+ --blue:#35c5ff;
+ --text:#f8f7ff;
+ --muted:#9998b2;
+ --line:rgba(255,255,255,.1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:var(--bg);color:var(--text);
+ font-family:'Cairo',sans-serif;min-height:100vh;
+ overflow-x:hidden;
+}
+button,a{-webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+body:before{
+ content:"";position:fixed;inset:0;z-index:-2;
+ background:
+ radial-gradient(ellipse at 10% 10%,#6729a52b,transparent 38%),
+ radial-gradient(ellipse at 90% 85%,#087ca52a,transparent 40%),
+ #090914;
+}
+body:after{
+ content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ opacity:.12;
+ background-image:linear-gradient(#fff 1px,transparent 1px),
+ linear-gradient(90deg,#fff 1px,transparent 1px);
+ background-size:55px 55px;
+ mask-image:linear-gradient(to bottom,black,transparent 85%);
+}
+.glow{
+ position:fixed;width:280px;height:280px;border-radius:50%;
+ filter:blur(100px);opacity:.14;pointer-events:none;z-index:-1;
+}
+.glow.one{background:#9d40ed;top:10%;left:-150px}
+.glow.two{background:#168fff;bottom:0;right:-160px}
+
+.screen{display:none;min-height:100vh;animation:enter .45s ease both}
+.screen.active{display:block}
+@keyframes enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* INTRO */
+#intro{
+ min-height:100svh;display:flex;align-items:center;justify-content:center;
+ text-align:center;position:relative;overflow:hidden;padding:25px;
+ background:linear-gradient(180deg,#09091430,#090914 95%);
+}
+#intro:not(.active){display:none}
+.city{
+ position:absolute;bottom:0;left:0;right:0;height:48%;
+ display:flex;align-items:flex-end;justify-content:space-around;
+ gap:5px;opacity:.7;pointer-events:none;
+}
+.tower{
+ position:relative;width:12%;height:var(--height);
+ background:linear-gradient(180deg,#1c1b37,#0b0b16);
+ border:1px solid #a855f72b;border-bottom:0;
+}
+.tower:after{
+ content:"";position:absolute;inset:12px 7px;
+ background:repeating-linear-gradient(0deg,transparent 0 13px,#49b8ff55 14px 16px),
+ repeating-linear-gradient(90deg,transparent 0 13px,#a855f733 14px 16px);
+ animation:lights 4s ease-in-out infinite alternate;
+}
+@keyframes lights{to{opacity:.2}}
+.intro-content{position:relative;z-index:2;width:min(600px,100%);padding-bottom:35px}
+.intro-small{font:10px Orbitron;letter-spacing:5px;color:var(--blue);margin-bottom:25px}
+.intro-name{
+ font:800 clamp(48px,13vw,100px) Orbitron,sans-serif;
+ letter-spacing:4px;line-height:1.2;
+ background:linear-gradient(100deg,#fff,#c59bff 48%,#51d9ff);
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 0 25px #a855f755);
+ animation:float 4s ease-in-out infinite;
+}
+@keyframes float{50%{transform:translateY(-12px)}}
+.intro-rule{width:100px;height:1px;margin:27px auto;background:linear-gradient(90deg,transparent,var(--blue),var(--purple),transparent)}
+.intro-caption{color:#c2bfd4;font-size:12px;letter-spacing:2px;margin-bottom:35px}
+.start{
+ border:1px solid #a855f799;border-radius:50px;padding:15px 38px;
+ color:#fff;font-weight:800;font-size:12px;letter-spacing:1px;
+ background:linear-gradient(110deg,#7b2cb9,#285aab);
+ box-shadow:0 0 35px #813edb55;transition:.3s;
+}
+.start:hover{transform:translateY(-4px);box-shadow:0 0 50px #813edb99}
+.signature{
+ position:absolute;bottom:22px;left:0;right:0;
+ font:9px Orbitron;letter-spacing:2px;color:#77758d;
+}
+
+/* HEADER */
+header{
+ height:75px;padding:0 clamp(18px,5vw,65px);
+ display:flex;align-items:center;justify-content:space-between;
+ border-bottom:1px solid var(--line);
+ background:#0a0a17c9;backdrop-filter:blur(18px);
+ position:sticky;top:0;z-index:10;
+}
+.logo{font:800 20px Orbitron;letter-spacing:3px}
+.logo span{color:var(--blue)}
+.header-right{display:flex;align-items:center;gap:10px;color:#c5c2d9;font-size:11px}
+.header-right img{
+ width:38px;height:38px;border-radius:50%;object-fit:cover;
+ border:1px solid var(--purple);padding:2px;
+}
+.container{width:min(1120px,92%);margin:auto;padding:42px 0 70px}
+
+/* HOME */
+.hero{
+ position:relative;overflow:hidden;
+ display:grid;grid-template-columns:1.1fr .9fr;
+ gap:30px;align-items:center;
+ padding:clamp(23px,5vw,55px);
+ border:1px solid #ffffff18;border-radius:28px;
+ background:linear-gradient(125deg,#19162deF,#101a2beF);
+ box-shadow:0 25px 80px #0005;
+}
+.hero:before{
+ content:"";position:absolute;width:350px;height:350px;
+ border-radius:50%;background:#8b35d5;filter:blur(110px);
+ opacity:.17;top:-200px;right:-100px;
+}
+.hero-text{position:relative;z-index:2}
+.eyebrow{font:10px Orbitron;letter-spacing:3px;color:var(--blue);margin-bottom:17px}
+.hero h1{font-size:clamp(36px,7vw,67px);line-height:1.25;font-weight:900}
+.hero h1 span{color:var(--purple)}
+.hero-desc{font-size:13px;line-height:2.2;color:var(--muted);margin-top:17px;max-width:460px}
+.hero-buttons{display:flex;gap:11px;flex-wrap:wrap;margin-top:27px}
+.btn-primary,.btn-secondary{
+ padding:12px 22px;border-radius:12px;font-size:12px;font-weight:800;transition:.25s;
+}
+.btn-primary{border:0;color:#fff;background:linear-gradient(100deg,#8d36d5,#276bb8);box-shadow:0 8px 25px #7533b644}
+.btn-secondary{border:1px solid #ffffff30;background:#ffffff09;color:#e5e2f4}
+.btn-primary:hover,.btn-secondary:hover{transform:translateY(-3px)}
+.hero-photos{
+ position:relative;z-index:2;display:flex;align-items:center;
+ justify-content:center;gap:12px;direction:ltr;
+}
+.photo-frame{
+ width:48%;max-width:205px;position:relative;
+ border-radius:22px;padding:5px;
+ background:linear-gradient(145deg,var(--purple),var(--blue));
+ box-shadow:0 15px 45px #0008;
+}
+.photo-frame:nth-child(2){transform:translateY(27px)}
+.photo-frame img{
+ display:block;width:100%;aspect-ratio:3/4;object-fit:cover;
+ border-radius:18px;
+}
+.photo-label{
+ position:absolute;bottom:13px;left:13px;right:13px;
+ text-align:center;background:#090914c9;backdrop-filter:blur(8px);
+ border-radius:10px;padding:7px;color:#fff;font:9px Orbitron;
+ letter-spacing:1px;
+}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:48px 0 20px}
+.section-head h2{font-size:20px}
+.section-head small{font:9px Orbitron;color:var(--muted);letter-spacing:2px}
+.nav-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.nav-card{
+ min-height:145px;text-align:right;padding:20px 18px;
+ border:1px solid #ffffff15;border-radius:19px;
+ color:#fff;background:linear-gradient(145deg,#19182d,#10101c);
+ transition:.3s;position:relative;overflow:hidden;
+}
+.nav-card:before{
+ content:"";position:absolute;width:100px;height:100px;border-radius:50%;
+ background:var(--tone);filter:blur(45px);opacity:.2;left:-30px;bottom:-40px;
+}
+.nav-card:hover{transform:translateY(-7px);border-color:#a855f777;box-shadow:0 15px 35px #0005}
+.nav-icon{font-size:26px;display:block;margin-bottom:12px;color:var(--tone)}
+.nav-card strong{display:block;font-size:14px}
+.nav-card small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
+.home-footer{text-align:center;margin-top:45px;color:#77758d;font:9px Orbitron;letter-spacing:2px}
+
+/* INNER PAGES */
+.page-container{width:min(950px,92%);margin:auto;padding:35px 0 70px}
+.back{
+ border:1px solid #ffffff25;background:#ffffff09;color:#eee;
+ border-radius:12px;padding:10px 17px;font-size:12px;margin-bottom:30px;
+}
+.page-kicker{font:10px Orbitron;color:var(--blue);letter-spacing:3px;margin-bottom:12px}
+.page-title{font-size:clamp(30px,7vw,48px);font-weight:900;margin-bottom:25px}
+.panel{
+ border:1px solid #ffffff18;border-radius:23px;padding:clamp(20px,4vw,38px);
+ background:linear-gradient(135deg,#19172ce8,#101725e8);
+ box-shadow:0 20px 60px #0004;
+}
+.about-layout{display:grid;grid-template-columns:180px 1fr;gap:28px;align-items:center}
+.about-layout img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:20px;border:2px solid #a855f788}
+.about-layout p{color:var(--muted);font-size:13px;line-height:2.1;margin-top:12px}
+.details{display:grid;gap:0;margin-top:20px}
+.detail{
+ display:flex;justify-content:space-between;gap:12px;
+ border-bottom:1px solid #ffffff12;padding:12px 0;font-size:13px;
+}
+.detail span{color:var(--muted)}
+.social{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:19px;border:1px solid #ffffff18;border-radius:15px;
+ color:white;text-decoration:none;background:#ffffff08;margin-top:12px;
+ transition:.25s;
+}
+.social:hover{border-color:var(--blue);transform:translateX(-4px)}
+.social small{display:block;color:var(--muted);margin-top:4px}
+.social b{font-size:23px;color:var(--blue)}
+.music-area{text-align:center;padding:35px 15px}
+.disc{
+ width:170px;height:170px;border-radius:50%;margin:0 auto 28px;
+ display:grid;place-items:center;font-size:48px;
+ background:radial-gradient(circle,#1e2945 0 27%,#111 28% 47%,#a855f7 48% 50%,#17152b 51%);
+ box-shadow:0 0 45px #8b35d566;
+ animation:rotate 14s linear infinite;
+}
+@keyframes rotate{to{transform:rotate(360deg)}}
+.music-area h2{font-size:22px}
+.music-area p{color:var(--muted);font-size:12px;margin-top:7px}
+audio{width:min(430px,100%);margin-top:24px;accent-color:var(--purple)}
+.location-card{text-align:center}
+.location-symbol{font-size:50px;margin-bottom:15px}
+.location-card h2{font-size:27px}
+.location-card p{color:var(--muted);font-size:13px;margin-top:12px;line-height:2}
+
+/* MOBILE */
+@media(max-width:720px){
+ header{height:66px}
+ .hero{grid-template-columns:1fr;text-align:center;gap:35px}
+ .hero-photos{grid-row:1}
+ .photo-frame{max-width:160px}
+ .hero-desc{margin-right:auto;margin-left:auto}
+ .hero-buttons{justify-content:center}
+ .nav-grid{grid-template-columns:repeat(2,1fr);gap:11px}
+ .nav-card{min-height:135px;padding:17px 14px}
+ .about-layout{grid-template-columns:1fr;text-align:center}
+ .about-layout img{width:150px;margin:auto}
+ .detail{font-size:12px}
+}
+@media(max-width:370px){
+ .hero-photos{gap:8px}
+ .photo-frame{max-width:135px}
+ .nav-card{min-height:125px}
+}
+</style>
+</head>
+
+<body>
+<div class="glow one"></div>
+<div class="glow two"></div>
+
+<!-- INTRO -->
+<section id="intro" class="screen active">
+ <div class="city">
+  <div class="tower" style="--height:45%"></div>
+  <div class="tower" style="--height:72%"></div>
+  <div class="tower" style="--height:57%"></div>
+  <div class="tower" style="--height:88%"></div>
+  <div class="tower" style="--height:65%"></div>
+  <div class="tower" style="--height:77%"></div>
+  <div class="tower" style="--height:50%"></div>
+  <div class="tower" style="--height:68%"></div>
+ </div>
+ <div class="intro-content">
+  <div class="intro-small">WELCOME TO THE EXPERIENCE</div>
+  <div class="intro-name">SPORTR</div>
+  <div class="intro-rule"></div>
+  <p class="intro-caption">BEYOND THE ORDINARY</p>
+  <button class="start" onclick="startExperience()">START EXPERIENCE&nbsp; ↗</button>
+ </div>
+ <div class="signature">DEVELOPED BY DOLLAR · @rrrrrux</div>
+</section>
+
+<!-- HOME -->
+<section id="home" class="screen">
+ <header>
+  <div class="logo">SPOR<span>TR.</span></div>
+  <div class="header-right">
+   <span>PERSONAL SPACE</span>
+   <img src="IMG_20261213_213009_248.jpg" alt="SPORTR">
+  </div>
+ </header>
+
+ <main class="container">
+  <section class="hero">
+   <div class="hero-text">
+    <div class="eyebrow">WELCOME TO MY WORLD</div>
+    <h1>HELLO,<br>I'M <span>SPORTR</span></h1>
+    <p class="hero-desc">
+     أهلاً بك بعالمي الخاص. هنا تلتقي اللحظات والاهتمامات والذكريات بتجربة رقمية مختلفة.
+    </p>
+    <div class="hero-buttons">
+     <button class="btn-primary" onclick="openPage('about')">اكتشف شخصيتي ↗</button>
+     <button class="btn-secondary" onclick="openPage('social')">حساباتي</button>
+    </div>
+   </div>
+
+   <div class="hero-photos">
+    <div class="photo-frame">
+     <img src="IMG_20261213_213009_248.jpg" alt="SPORTR photo one">
+     <div class="photo-label">SPORTR / 01</div>
+    </div>
+    <div class="photo-frame">
+     <img src="IMG_20261213_213005_630.jpg" alt="SPORTR photo two">
+     <div class="photo-label">SPORTR / 02</div>
+    </div>
+   </div>
+  </section>
+
+  <div class="section-head">
+   <h2>اكتشف عالمي</h2>
+   <small>EXPLORE THE SPACE</small>
+  </div>
+
+  <div class="nav-grid">
+   <button class="nav-card" style="--tone:#b36bff" onclick="openPage('about')">
+    <span class="nav-icon">✦</span>
+    <strong>من أنا؟</strong>
+    <small>تعرف على شخصيتي</small>
+   </button>
+
+   <button class="nav-card" style="--tone:#35c5ff" onclick="openPage('social')">
+    <span class="nav-icon">◎</span>
+    <strong>حساباتي</strong>
+    <small>تواصل معي</small>
+   </button>
+
+   <button class="nav-card" style="--tone:#ec70c4" onclick="openPage('music')">
+    <span class="nav-icon">♫</span>
+    <strong>أغنيتي المفضلة</strong>
+    <small>الموسيقى التي أحبها</small>
+   </button>
+
+   <button class="nav-card" style="--tone:#69aaff" onclick="openPage('location')">
+    <span class="nav-icon">⌖</span>
+    <strong>موقعي</strong>
+    <small>من أين أنا؟</small>
+   </button>
+  </div>
+
+  <div class="home-footer">SPORTR · PERSONAL DIGITAL EXPERIENCE</div>
+ </main>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="screen">
+ <header>
+  <div class="logo">SPOR<span>TR.</span></div>
+  <div class="header-right">ABOUT ME</div>
+ </header>
+ <main class="page-container">
+  <button class="back" onclick="openPage('home')">← العودة للرئيسية</button>
+  <div class="page-kicker">01 / PERSONAL PROFILE</div>
+  <h1 class="page-title">من أنا؟</h1>
+
+  <div class="panel about-layout">
+   <img src="IMG_20261213_213005_630.jpg" alt="حسين">
+   <div>
+    <div class="eyebrow">GET TO KNOW ME</div>
+    <h2 style="font-size:30px">حسين <span style="color:var(--purple)">SPORTR</span></h2>
+    <p>أهلاً بك في مساحتي الخاصة. هنا أشارك بعض التفاصيل واللحظات والأشياء التي أحبها.</p>
+    <div class="details">
+     <div class="detail"><span>الاسم</span><strong>حسين</strong></div>
+     <div class="detail"><span>اللقب</span><strong>SPORTR</strong></div>
+     <div class="detail"><span>العمر</span><strong>19</strong></div>
+     <div class="detail"><span>الموقع</span><strong>الأهوازي، خوزستان</strong></div>
+    </div>
+   </div>
+  </div>
+ </main>
+</section>
+
+<!-- SOCIAL -->
+<section id="social" class="screen">
+ <header>
+  <div class="logo">SPOR<span>TR.</span></div>
+  <div class="header-right">SOCIAL LINKS</div>
+ </header>
+ <main class="page-container">
+  <button class="back" onclick="openPage('home')">← العودة للرئيسية</button>
+  <div class="page-kicker">02 / CONNECT WITH ME</div>
+  <h1 class="page-title">حساباتي</h1>
+  <div class="panel">
+   <a class="social" href="https://t.me/dg_5n" target="_blank" rel="noopener">
+    <div>
+     <strong>Telegram</strong>
+     <small>@dg_5n</small>
+    </div>
+    <b>↗</b>
+   </a>
+  </div>
+ </main>
+</section>
+
+<!-- MUSIC -->
+<section id="music" class="screen">
+ <header>
+  <div class="logo">SPOR<span>TR.</span></div>
+  <div class="header-right">MY FAVORITE MUSIC</div>
+ </header>
+ <main class="page-container">
+  <button class="back" onclick="openPage('home')">← العودة للرئيسية</button>
+  <div class="page-kicker">03 / MUSIC EXPERIENCE</div>
+  <h1 class="page-title">أغنيتي المفضلة</h1>
+  <div class="panel music-area">
+   <div class="disc">♫</div>
+   <div class="eyebrow">MY FAVORITE TRACK</div>
+   <h2>ضلمة ودرب عاثور</h2>
+   <p>OXYGEN</p>
+   <audio id="song" controls preload="metadata">
+    <source src="اوكسجين%20-%20ضلمه%20ودرب%20عاثور_1795812643.m4a" type="audio/mp4">
+    متصفحك لا يدعم تشغيل هذا الملف.
+   </audio>
+   <p>استمع إلى الأغنية المفضلة.</p>
+  </div>
+ </main>
+</section>
+
+<!-- LOCATION -->
+<section id="location" class="screen">
+ <header>
+  <div class="logo">SPOR<span>TR.</span></div>
+  <div class="header-right">LOCATION</div>
+ </header>
+ <main class="page-container">
+  <button class="back" onclick="openPage('home')">← العودة للرئيسية</button>
+  <div class="page-kicker">04 / MY LOCATION</div>
+  <h1 class="page-title">موقعي</h1>
+  <div class="panel location-card">
+   <div class="location-symbol">⌖</div>
+   <div class="eyebrow">BASED IN</div>
+   <h2>الأهوازي، خوزستان</h2>
+   <p>هنا تبدأ حكايتي.</p>
+  </div>
+ </main>
+</section>
+
+<script>
+const allScreens = document.querySelectorAll('.screen');
+const song = document.getElementById('song');
+let experienceStarted = false;
+
+function showScreen(id){
+ allScreens.forEach(page => page.classList.remove('active'));
+ const selected = document.getElementById(id);
+ if(selected) selected.classList.add('active');
+ window.scrollTo({top:0,behavior:'instant'});
+}
+
+function startExperience(){
+ if(experienceStarted) return;
+ experienceStarted = true;
+ showScreen('home');
+
+ // يبدأ تشغيل الأغنية بعد ضغط المستخدم على زر البداية.
+ song.play().catch(() => {
+   // يمكن تشغيل الأغنية يدوياً من قسم الموسيقى إذا منع المتصفح التشغيل.
+ });
+}
+
+function openPage(id){
+ if(!experienceStarted && id !== 'intro'){
+   experienceStarted = true;
+ }
+ showScreen(id);
+
+ if(id !== 'music' && !song.paused){
+   song.pause();
+ }
+}
+</script>
+</body>
+</html>
