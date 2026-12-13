@@ -4,8 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#08090e">
-<title>SPORTR | Personal Experience</title>
+<meta name="theme-color" content="#070812">
+<title>SPORTR | Digital Universe</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,427 +13,713 @@
 
 <style>
 :root{
-  --bg:#08090e;
-  --panel:#11131d;
-  --cyan:#00e5ff;
-  --blue:#3478ff;
-  --violet:#9b5cff;
-  --white:#f5f7ff;
-  --muted:#9299ac;
-  --line:rgba(255,255,255,.1);
+  --bg:#070812;
+  --panel:#111326;
+  --panel2:#171a32;
+  --cyan:#00f0d0;
+  --blue:#477bff;
+  --purple:#a56aff;
+  --pink:#ff4fa3;
+  --white:#f7f7ff;
+  --muted:#969db8;
+  --line:rgba(255,255,255,.11);
+  --glow:0 0 30px #00f0d033;
 }
 
 *{box-sizing:border-box}
-html,body{
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
   margin:0;
-  min-height:100%;
+  min-height:100vh;
   background:var(--bg);
   color:var(--white);
   font-family:'Alexandria',sans-serif;
   overflow-x:hidden;
 }
-button{font:inherit;cursor:pointer}
+
+button,a{font:inherit}
+button{cursor:pointer}
 a{color:inherit;text-decoration:none}
 
 body:before{
   content:"";
   position:fixed;
   inset:0;
-  pointer-events:none;
   z-index:0;
-  opacity:.18;
+  pointer-events:none;
+  opacity:.13;
   background-image:
-    linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
-  background-size:45px 45px;
+    linear-gradient(#ffffff08 1px,transparent 1px),
+    linear-gradient(90deg,#ffffff08 1px,transparent 1px);
+  background-size:42px 42px;
+}
+
+body:after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:99;
+  pointer-events:none;
+  opacity:.035;
+  background:repeating-linear-gradient(
+    transparent 0px,
+    transparent 3px,
+    #ffffff 4px
+  );
 }
 
 .glow{
   position:fixed;
-  width:420px;
-  height:420px;
+  width:390px;
+  height:390px;
   border-radius:50%;
   filter:blur(130px);
-  opacity:.17;
+  opacity:.18;
   pointer-events:none;
   z-index:0;
 }
-.glow.one{background:var(--cyan);top:-200px;right:-120px}
-.glow.two{background:var(--violet);bottom:-200px;left:-120px}
+.glow.one{background:var(--cyan);top:-220px;right:-100px}
+.glow.two{background:var(--purple);bottom:-230px;left:-100px}
+.glow.three{background:var(--pink);top:45%;left:45%;opacity:.07}
+
+.orbitron{font-family:'Orbitron',sans-serif}
+.english{font-family:'Space Grotesk',sans-serif}
 
 /* INTRO */
+
 #intro{
   position:fixed;
   inset:0;
-  z-index:100;
+  z-index:200;
   display:flex;
   align-items:center;
   justify-content:center;
-  background:
-    radial-gradient(circle at 50% 45%,#17233a 0%,#0a0d17 48%,#05060a 100%);
-  transition:opacity .9s,visibility .9s;
   overflow:hidden;
+  background:
+    radial-gradient(ellipse at center,#17213d 0%,#0b0d1c 48%,#05060b 100%);
+  transition:opacity .9s,visibility .9s;
 }
+
 #intro.hide{
   opacity:0;
   visibility:hidden;
+  pointer-events:none;
 }
+
 .intro-grid{
   position:absolute;
-  inset:0;
+  inset:-50%;
   background-image:
-    linear-gradient(rgba(0,229,255,.07) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(0,229,255,.07) 1px,transparent 1px);
+    linear-gradient(#00f0d018 1px,transparent 1px),
+    linear-gradient(90deg,#00f0d018 1px,transparent 1px);
   background-size:55px 55px;
-  mask-image:linear-gradient(transparent,black 30%,black 70%,transparent);
-  animation:gridMove 18s linear infinite;
+  transform:perspective(500px) rotateX(55deg);
+  animation:gridMove 15s linear infinite;
 }
+
 @keyframes gridMove{
-  to{background-position:55px 55px}
+  to{background-position:0 55px}
 }
-.orb{
+
+.intro-orb{
   position:absolute;
-  width:300px;
-  height:300px;
+  width:280px;
+  height:280px;
   border-radius:50%;
-  filter:blur(80px);
-  opacity:.2;
-  animation:orbMove 8s ease-in-out infinite alternate;
+  filter:blur(100px);
+  opacity:.23;
+  animation:orb 7s ease-in-out infinite alternate;
 }
-.orb.a{background:var(--cyan);top:8%;left:5%}
-.orb.b{background:var(--violet);bottom:5%;right:5%;animation-delay:2s}
-@keyframes orbMove{
-  to{transform:translate(35px,-25px) scale(1.2)}
+.intro-orb.a{background:var(--cyan);top:5%;left:5%}
+.intro-orb.b{background:var(--purple);bottom:5%;right:5%;animation-delay:2s}
+.intro-orb.c{background:var(--pink);top:45%;right:35%;opacity:.12}
+
+@keyframes orb{
+  to{transform:translate(40px,-30px) scale(1.2)}
 }
+
 .intro-content{
-  width:min(92%,570px);
+  width:min(92%,550px);
   position:relative;
   z-index:2;
   text-align:center;
-  padding:25px 15px;
+  padding:20px;
 }
+
 .status{
   display:inline-flex;
   align-items:center;
-  gap:9px;
-  padding:8px 15px;
-  border:1px solid #00e5ff55;
+  gap:10px;
+  border:1px solid #00f0d077;
+  padding:9px 17px;
   border-radius:50px;
-  color:#9cefff;
-  font-size:10px;
+  background:#00f0d010;
+  color:#9ffff0;
+  font:600 10px 'Space Grotesk',sans-serif;
   letter-spacing:2px;
-  background:#00e5ff0c;
 }
+
 .status i{
-  width:7px;height:7px;
-  background:#00e5ff;
+  width:8px;
+  height:8px;
   border-radius:50%;
-  box-shadow:0 0 12px #00e5ff;
+  background:var(--cyan);
+  box-shadow:0 0 15px var(--cyan);
   animation:pulse 1s infinite;
 }
-@keyframes pulse{50%{opacity:.3}}
+
+@keyframes pulse{50%{opacity:.2}}
+
 .intro-title{
-  font:900 clamp(3.2rem,13vw,6.5rem) 'Orbitron',sans-serif;
-  letter-spacing:.1em;
-  margin:25px 0 8px;
-  background:linear-gradient(100deg,#fff,#00e5ff 45%,#a56aff);
+  font:900 clamp(3.2rem,14vw,6.5rem) 'Orbitron',sans-serif;
+  letter-spacing:.09em;
+  margin:25px 0 5px;
+  background:linear-gradient(100deg,#fff,var(--cyan),var(--purple),var(--pink));
+  background-size:250%;
   -webkit-background-clip:text;
   background-clip:text;
   color:transparent;
-  filter:drop-shadow(0 0 25px #00cfff55);
+  animation:titleFlow 4s linear infinite;
+  filter:drop-shadow(0 0 25px #00f0d055);
 }
+
+@keyframes titleFlow{
+  to{background-position:250% center}
+}
+
 .intro-sub{
-  color:#aeb9d1;
-  font:500 11px 'Space Grotesk',sans-serif;
+  color:#b4bdd6;
+  font:500 10px 'Space Grotesk',sans-serif;
   letter-spacing:4px;
   margin-bottom:25px;
 }
+
 .intro-photos{
   display:flex;
   justify-content:center;
-  gap:13px;
-  margin:0 auto 25px;
+  gap:14px;
+  margin:0 auto 27px;
 }
+
 .intro-photos img{
-  width:112px;
-  height:132px;
+  width:105px;
+  height:120px;
   object-fit:cover;
-  border-radius:17px;
-  border:1px solid #00dfff88;
-  box-shadow:0 0 25px #00dfff22;
-  transform:rotate(-3deg);
+  border-radius:18px;
+  border:1px solid #00f0d099;
+  box-shadow:0 0 30px #00f0d033;
+  transform:rotate(-4deg);
 }
+
 .intro-photos img+img{
-  transform:rotate(3deg);
-  border-color:#a56aff88;
-  box-shadow:0 0 25px #a56aff22;
+  transform:rotate(4deg);
+  border-color:#b276ff99;
+  box-shadow:0 0 30px #a56aff33;
 }
+
 .loading-label{
   display:flex;
   justify-content:space-between;
-  color:#aab5c9;
+  color:#b1bad0;
   font:11px 'Space Grotesk',sans-serif;
-  margin-bottom:9px;
+  margin-bottom:10px;
 }
+
 .loading-track{
-  height:7px;
-  border-radius:20px;
-  background:#ffffff14;
+  height:11px;
+  background:#ffffff12;
+  border:1px solid #ffffff20;
+  border-radius:30px;
   overflow:hidden;
-  border:1px solid #ffffff13;
+  box-shadow:inset 0 0 10px #000;
 }
+
 .loading-fill{
   width:1%;
   height:100%;
-  border-radius:20px;
-  background:linear-gradient(90deg,var(--blue),var(--cyan),var(--violet));
-  box-shadow:0 0 18px var(--cyan);
-  transition:width .07s linear;
+  border-radius:30px;
+  background:linear-gradient(90deg,var(--blue),var(--cyan),var(--purple),var(--pink));
+  background-size:200%;
+  box-shadow:0 0 20px var(--cyan),0 0 35px var(--purple);
+  transition:width .06s linear;
 }
+
 .percent{
-  font:700 34px 'Orbitron',sans-serif;
-  margin:17px 0;
-  color:#fff;
-  text-shadow:0 0 18px var(--cyan);
-}
-.start-btn{
-  padding:14px 30px;
-  border:1px solid #00e5ff88;
+  font:800 clamp(35px,9vw,55px) 'Orbitron',sans-serif;
+  margin:18px 0;
   color:white;
-  background:linear-gradient(100deg,#1260a8,#6535a6);
+  text-shadow:0 0 15px var(--cyan),0 0 35px var(--purple);
+}
+
+.start-btn{
+  padding:15px 30px;
+  border:1px solid #00f0d099;
+  color:white;
+  background:linear-gradient(110deg,#087f8d,#5340b4,#a33e94);
+  background-size:200%;
   border-radius:50px;
-  font:700 12px 'Orbitron',sans-serif;
+  font:700 11px 'Orbitron',sans-serif;
   letter-spacing:2px;
-  box-shadow:0 0 25px #00cfff33;
+  box-shadow:0 0 25px #00f0d044;
   transition:.3s;
 }
+
 .start-btn:disabled{
   opacity:0;
   pointer-events:none;
 }
+
 .start-btn:not(:disabled):hover{
   transform:scale(1.06);
-  box-shadow:0 0 35px #00dfff77;
+  box-shadow:0 0 40px #00f0d077;
 }
+
 .intro-credit{
   position:absolute;
   bottom:18px;
-  left:0;right:0;
-  color:#78849b;
+  text-align:center;
+  width:100%;
+  color:#7f89a4;
   font:10px 'Space Grotesk',sans-serif;
   letter-spacing:1px;
 }
 
 /* APP */
+
 #app{
   position:relative;
   z-index:1;
+  min-height:100vh;
   opacity:0;
   visibility:hidden;
   transition:opacity .8s;
-  min-height:100vh;
 }
+
 #app.ready{
   opacity:1;
   visibility:visible;
 }
+
 .topbar{
   position:sticky;
   top:0;
-  z-index:20;
+  z-index:30;
   height:72px;
   padding:0 5%;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  background:#08090edc;
-  backdrop-filter:blur(20px);
+  background:#080912eF;
+  backdrop-filter:blur(22px);
   border-bottom:1px solid var(--line);
 }
+
 .brand{
-  font:900 21px 'Orbitron',sans-serif;
+  font:900 22px 'Orbitron',sans-serif;
   letter-spacing:3px;
-  color:white;
   text-shadow:0 0 18px var(--cyan);
 }
 .brand span{color:var(--cyan)}
+
 .top-status{
+  color:#a5b0ca;
   font:10px 'Space Grotesk',sans-serif;
-  color:#9ca9bd;
   letter-spacing:1px;
 }
-.top-status b{color:#00e5ff}
+.top-status b{color:var(--cyan)}
 
 main{
   width:min(1120px,92%);
   margin:auto;
-  padding:35px 0 90px;
+  padding:32px 0 100px;
 }
+
 .page{
   display:none;
-  animation:pageIn .55s ease both;
+  animation:pageIn .5s ease both;
 }
 .page.active{display:block}
+
 @keyframes pageIn{
-  from{opacity:0;transform:translateY(18px)}
+  from{opacity:0;transform:translateY(17px)}
   to{opacity:1;transform:none}
 }
 
+.eyebrow{
+  color:var(--cyan);
+  font:600 10px 'Space Grotesk',sans-serif;
+  letter-spacing:3px;
+}
+
 /* HOME */
+
 .hero{
   position:relative;
   overflow:hidden;
-  border:1px solid #ffffff18;
+  border:1px solid #ffffff19;
   border-radius:28px;
   padding:35px;
-  min-height:300px;
+  min-height:315px;
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:25px;
   background:
-    radial-gradient(circle at 15% 20%,#00dfff25,transparent 40%),
-    radial-gradient(circle at 90% 90%,#965cff24,transparent 35%),
-    linear-gradient(130deg,#151a2a,#0d101b 70%);
-  box-shadow:0 25px 70px #0008;
+    radial-gradient(circle at 15% 20%,#00f0d02a,transparent 40%),
+    radial-gradient(circle at 90% 90%,#a56aff2c,transparent 35%),
+    linear-gradient(130deg,#191d36,#0c0e1b 75%);
+  box-shadow:0 25px 70px #0009;
 }
+
 .hero:after{
   content:"";
   position:absolute;
-  width:280px;height:280px;
-  border:1px solid #00dfff20;
+  width:280px;
+  height:280px;
+  border:1px solid #00f0d02a;
   border-radius:50%;
-  right:-110px;bottom:-170px;
-  box-shadow:0 0 0 35px #00dfff08,0 0 0 70px #00dfff05;
+  right:-110px;
+  bottom:-170px;
+  box-shadow:0 0 0 35px #00f0d00a,0 0 0 70px #00f0d007;
 }
+
 .hero-text{position:relative;z-index:2}
-.eyebrow{
-  color:var(--cyan);
-  font:600 11px 'Space Grotesk',sans-serif;
-  letter-spacing:3px;
-}
+
 .hero h1{
-  font:900 clamp(2.5rem,8vw,5.5rem) 'Orbitron',sans-serif;
-  letter-spacing:3px;
-  margin:14px 0;
-  line-height:1.1;
+  font:900 clamp(2.5rem,8vw,5.3rem) 'Orbitron',sans-serif;
+  letter-spacing:2px;
+  margin:15px 0;
+  line-height:1.15;
 }
+
 .hero h1 span{
-  background:linear-gradient(90deg,var(--cyan),var(--violet));
+  background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink));
   -webkit-background-clip:text;
   background-clip:text;
   color:transparent;
 }
+
 .hero p{
-  color:#aeb8ca;
-  line-height:2;
-  font-size:13px;
-  max-width:390px;
+  color:#b1bad0;
+  line-height:2.1;
+  font-size:12px;
+  max-width:400px;
 }
+
 .hero-photos{
   display:flex;
   gap:13px;
   position:relative;
   z-index:2;
 }
+
 .hero-photos img{
-  width:clamp(100px,19vw,175px);
-  height:clamp(145px,25vw,225px);
+  width:clamp(100px,19vw,170px);
+  height:clamp(145px,25vw,220px);
   object-fit:cover;
   border-radius:20px;
-  border:1px solid #00e5ff88;
-  box-shadow:0 0 30px #00dfff22;
+  border:1px solid #00f0d099;
+  box-shadow:0 0 30px #00f0d022;
   transform:rotate(-4deg);
+  cursor:pointer;
 }
+
 .hero-photos img+img{
   transform:rotate(4deg) translateY(12px);
-  border-color:#a56aff88;
+  border-color:#b276ff99;
 }
+
+/* LIVE STATUS */
+
+.live-strip{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  padding:16px 20px;
+  margin-top:18px;
+  background:linear-gradient(110deg,#101d29,#17142a);
+  border:1px solid #00f0d033;
+  border-radius:17px;
+}
+
+.live-indicator{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  color:#a5ffe9;
+  font-size:10px;
+}
+
+.live-dot{
+  width:8px;
+  height:8px;
+  background:#00f0a8;
+  border-radius:50%;
+  box-shadow:0 0 12px #00f0a8;
+  animation:pulse 1.2s infinite;
+}
+
+.live-clock{
+  color:white;
+  font:700 13px 'Space Grotesk',sans-serif;
+  direction:ltr;
+}
+
 .section-heading{
   display:flex;
   align-items:center;
   gap:13px;
   margin:38px 0 18px;
 }
+
 .section-heading:before{
   content:"";
-  width:4px;height:27px;
+  width:4px;
+  height:27px;
   border-radius:10px;
-  background:linear-gradient(var(--cyan),var(--violet));
+  background:linear-gradient(var(--cyan),var(--purple),var(--pink));
   box-shadow:0 0 15px var(--cyan);
 }
+
 .section-heading h2{
   margin:0;
-  font-size:18px;
+  font-size:17px;
   font-weight:700;
 }
+
 .section-heading small{
-  color:#7d8ba5;
+  color:#818ba7;
   font:10px 'Space Grotesk',sans-serif;
   letter-spacing:2px;
 }
+
 .quick-grid{
   display:grid;
   grid-template-columns:repeat(3,1fr);
   gap:13px;
 }
+
 .quick-card{
   border:1px solid var(--line);
-  background:linear-gradient(145deg,#171b2b,#0d1019);
-  border-radius:18px;
+  background:linear-gradient(145deg,#191c34,#0d1020);
+  border-radius:19px;
   padding:20px 17px;
   transition:.3s;
   text-align:right;
   color:white;
 }
-.quick-card:hover{
-  transform:translateY(-5px);
-  border-color:#00dfff77;
-  box-shadow:0 12px 35px #00dfff12;
-}
-.quick-icon{
-  width:40px;height:40px;
-  display:grid;place-items:center;
-  border-radius:13px;
-  background:#00dfff14;
-  color:var(--cyan);
-  font-size:19px;
-  margin-bottom:15px;
-}
-.quick-card h3{font-size:14px;margin:0 0 7px}
-.quick-card p{font-size:11px;color:var(--muted);margin:0;line-height:1.8}
 
-/* INNER PAGES */
+.quick-card:hover{
+  transform:translateY(-6px);
+  border-color:#00f0d077;
+  box-shadow:0 12px 35px #00f0d019;
+}
+
+.quick-icon{
+  width:43px;
+  height:43px;
+  display:grid;
+  place-items:center;
+  border-radius:14px;
+  background:#00f0d016;
+  border:1px solid #00f0d02c;
+  color:var(--cyan);
+  font-size:20px;
+  margin-bottom:14px;
+}
+
+.quick-card:nth-child(2n) .quick-icon{
+  background:#a56aff19;
+  color:#c49bff;
+  border-color:#a56aff44;
+}
+
+.quick-card:nth-child(3n) .quick-icon{
+  background:#ff4fa319;
+  color:#ff8dc3;
+  border-color:#ff4fa344;
+}
+
+.quick-card h3{font-size:13px;margin:0 0 7px}
+.quick-card p{font-size:10px;color:var(--muted);margin:0;line-height:1.9}
+
+/* PAGE BANNER */
+
 .page-banner{
   padding:28px;
   border-radius:24px;
   border:1px solid var(--line);
-  background:linear-gradient(120deg,#151c30,#10101c);
+  background:
+    radial-gradient(circle at 90% 0%,#a56aff22,transparent 40%),
+    linear-gradient(120deg,#191d36,#10111f);
   margin-bottom:20px;
 }
+
 .page-banner h1{
   font:800 clamp(25px,6vw,43px) 'Orbitron',sans-serif;
-  margin:10px 0;
+  margin:12px 0;
 }
-.page-banner p{color:#aab4c9;font-size:13px;line-height:2}
+
+.page-banner p{
+  color:#adb7ce;
+  font-size:12px;
+  line-height:2;
+}
+
+/* ABOUT */
+
 .info-grid{
   display:grid;
   grid-template-columns:repeat(2,1fr);
   gap:14px;
 }
+
 .info-box{
   padding:22px;
   border:1px solid var(--line);
-  background:#11141f;
+  background:linear-gradient(145deg,#171a2f,#10111e);
   border-radius:18px;
 }
+
 .info-box small{
   color:var(--cyan);
   font:11px 'Space Grotesk',sans-serif;
   letter-spacing:1px;
 }
+
 .info-box h3{font-size:17px;margin:10px 0 5px}
-.info-box p{font-size:12px;color:#a5aec1;line-height:1.9;margin:0}
+.info-box p{font-size:11px;color:#a5aec1;line-height:1.9;margin:0}
+
+/* DIGITAL ID */
+
+.digital-id{
+  position:relative;
+  overflow:hidden;
+  padding:27px;
+  border-radius:24px;
+  border:1px solid #00f0d055;
+  background:
+    radial-gradient(circle at 100% 0%,#a56aff44,transparent 45%),
+    linear-gradient(130deg,#102c36,#15152d 70%);
+  box-shadow:0 15px 45px #00f0d010;
+}
+
+.digital-id:after{
+  content:"SPORTR";
+  position:absolute;
+  left:-10px;
+  bottom:-22px;
+  font:900 65px 'Orbitron',sans-serif;
+  color:#ffffff07;
+}
+
+.id-label{
+  color:var(--cyan);
+  font:10px 'Space Grotesk',sans-serif;
+  letter-spacing:3px;
+}
+
+.id-name{
+  font-size:28px;
+  font-weight:900;
+  margin:15px 0 5px;
+}
+
+.id-user{
+  color:#b4c2dc;
+  font:13px 'Space Grotesk',sans-serif;
+  direction:ltr;
+  text-align:right;
+}
+
+.id-footer{
+  display:flex;
+  justify-content:space-between;
+  margin-top:28px;
+  padding-top:15px;
+  border-top:1px solid #ffffff20;
+  color:#aab5ce;
+  font:10px 'Space Grotesk',sans-serif;
+}
+
+/* FRIENDS */
+
+.friends-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+}
+
+.friend-card{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:15px;
+  padding:18px;
+  overflow:hidden;
+  border:1px solid #00f0d044;
+  background:linear-gradient(135deg,#14232d,#17152a);
+  border-radius:19px;
+  transition:.3s;
+}
+
+.friend-card:hover{
+  transform:translateY(-5px);
+  border-color:var(--cyan);
+  box-shadow:0 10px 30px #00f0d020;
+}
+
+.friend-number{
+  width:47px;
+  height:47px;
+  flex-shrink:0;
+  display:grid;
+  place-items:center;
+  border-radius:14px;
+  color:#071018;
+  background:linear-gradient(135deg,var(--cyan),#79aaff);
+  font:900 16px 'Orbitron',sans-serif;
+  box-shadow:0 0 20px #00f0d044;
+}
+
+.friend-card:nth-child(2n) .friend-number{
+  background:linear-gradient(135deg,var(--purple),var(--pink));
+  color:white;
+}
+
+.friend-details{flex:1;min-width:0}
+.friend-details h3{font-size:14px;margin:0 0 5px}
+.friend-details p{
+  margin:0;
+  color:#aeb9d1;
+  font:11px 'Space Grotesk',sans-serif;
+  direction:ltr;
+  text-align:right;
+}
+
+.friend-open{
+  color:var(--cyan);
+  font-size:18px;
+}
+
+.friends-note{
+  margin-top:18px;
+  padding:16px;
+  border:1px dashed #a56aff55;
+  border-radius:15px;
+  color:#b6b4d0;
+  font-size:11px;
+  line-height:2;
+}
+
+/* SOCIAL */
+
 .telegram-card{
   display:flex;
   align-items:center;
@@ -443,18 +729,23 @@ main{
   padding:24px;
   border-radius:20px;
   border:1px solid #319bff55;
-  background:linear-gradient(120deg,#102641,#111526);
+  background:linear-gradient(120deg,#102641,#17152b);
 }
+
 .telegram-card h3{margin:0 0 7px}
 .telegram-card p{margin:0;color:#aabbd0;font-size:12px}
+
 .telegram-link{
   padding:11px 20px;
   border-radius:30px;
-  background:#1689dc;
+  background:linear-gradient(90deg,#1689dc,#5e64e8);
   color:white;
-  font-size:12px;
+  font-size:11px;
   font-weight:700;
 }
+
+/* MUSIC */
+
 .music-panel{
   display:flex;
   align-items:center;
@@ -462,43 +753,227 @@ main{
   flex-wrap:wrap;
   padding:22px;
   border-radius:22px;
-  border:1px solid #a56aff55;
+  border:1px solid #a56aff66;
   background:linear-gradient(120deg,#25183d,#111827);
 }
+
 .music-disc{
-  width:68px;height:68px;
+  width:72px;
+  height:72px;
   border-radius:50%;
   object-fit:cover;
-  border:2px solid var(--violet);
+  border:2px solid var(--purple);
   animation:spin 9s linear infinite;
   animation-play-state:paused;
+  box-shadow:0 0 25px #a56aff33;
 }
+
 .music-panel.playing .music-disc{animation-play-state:running}
+
 @keyframes spin{to{transform:rotate(360deg)}}
+
 .music-info{flex:1;min-width:150px}
-.music-info h3{margin:0 0 5px;font-size:15px}
-.music-info p{margin:0;color:#aab4c8;font-size:11px}
+.music-info h3{margin:0 0 5px;font-size:14px}
+.music-info p{margin:0;color:#aab4c8;font-size:10px}
+
+.visualizer{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  height:34px;
+  margin-top:10px;
+}
+
+.visualizer span{
+  width:4px;
+  height:6px;
+  border-radius:10px;
+  background:linear-gradient(var(--cyan),var(--purple));
+}
+
+.music-panel.playing .visualizer span{
+  animation:wave .6s ease-in-out infinite alternate;
+}
+.visualizer span:nth-child(2n){animation-delay:.2s}
+.visualizer span:nth-child(3n){animation-delay:.4s}
+
+@keyframes wave{
+  to{height:29px}
+}
+
 .music-btn{
   border:0;
   border-radius:30px;
-  padding:11px 19px;
-  background:linear-gradient(90deg,#743ed1,#167cbb);
+  padding:12px 20px;
+  background:linear-gradient(90deg,#743ed1,#1689c9);
   color:white;
   font-weight:700;
-  font-size:12px;
+  font-size:11px;
 }
+
+/* LOCATION */
+
 .location-box{
   padding:25px;
   border-radius:22px;
-  border:1px solid #00dfff44;
-  background:linear-gradient(130deg,#102431,#111322);
+  border:1px solid #00f0d044;
+  background:linear-gradient(130deg,#102c36,#17152a);
 }
+
 .location-box h2{
   font:800 30px 'Orbitron',sans-serif;
   color:var(--cyan);
   margin:0 0 10px;
 }
-.location-box p{color:#b4c0d3;font-size:13px;line-height:2}
+
+.location-box p{
+  color:#b4c0d3;
+  font-size:12px;
+  line-height:2;
+}
+
+.map-link{
+  display:inline-block;
+  margin-top:12px;
+  padding:11px 19px;
+  border-radius:30px;
+  background:#00cdb4;
+  color:#061018;
+  font-size:11px;
+  font-weight:800;
+}
+
+/* PHOTOS */
+
+.photo-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+}
+
+.photo-grid img{
+  width:100%;
+  height:290px;
+  object-fit:cover;
+  border-radius:20px;
+  border:1px solid #00f0d066;
+  box-shadow:0 10px 30px #0007;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.photo-grid img:hover{
+  transform:scale(1.025);
+  box-shadow:0 0 30px #00f0d033;
+}
+
+/* UNIVERSE */
+
+.universe-box{
+  position:relative;
+  min-height:330px;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  border:1px solid #a56aff55;
+  border-radius:25px;
+  background:
+    radial-gradient(circle,#30215a 0%,#11132b 40%,#090b17 100%);
+}
+
+.universe-core{
+  position:relative;
+  z-index:2;
+  width:125px;
+  height:125px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:radial-gradient(circle,#263f65,#11152c);
+  border:2px solid var(--cyan);
+  box-shadow:0 0 25px var(--cyan),0 0 65px #a56aff66,inset 0 0 30px #00f0d044;
+  font:900 19px 'Orbitron',sans-serif;
+  animation:corePulse 3s infinite alternate;
+}
+
+@keyframes corePulse{
+  to{box-shadow:0 0 40px var(--cyan),0 0 90px #a56aff99,inset 0 0 40px #00f0d066}
+}
+
+.universe-ring{
+  position:absolute;
+  width:235px;
+  height:235px;
+  border:1px solid #00f0d077;
+  border-radius:50%;
+  animation:ring 13s linear infinite;
+}
+
+.universe-ring:after{
+  content:"";
+  position:absolute;
+  top:15px;
+  left:35px;
+  width:12px;
+  height:12px;
+  background:var(--pink);
+  border-radius:50%;
+  box-shadow:0 0 20px var(--pink);
+}
+
+.universe-ring.r2{
+  width:300px;
+  height:300px;
+  border-color:#a56aff66;
+  animation-duration:19s;
+  animation-direction:reverse;
+}
+
+.universe-ring.r2:after{
+  background:var(--cyan);
+  box-shadow:0 0 20px var(--cyan);
+  top:auto;
+  bottom:30px;
+  left:40px;
+}
+
+@keyframes ring{to{transform:rotate(360deg)}}
+
+.universe-caption{
+  position:absolute;
+  bottom:20px;
+  color:#9caac8;
+  font:10px 'Space Grotesk',sans-serif;
+  letter-spacing:3px;
+}
+
+.universe-links{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  margin-top:16px;
+}
+
+.universe-link{
+  padding:17px;
+  background:#17192e;
+  border:1px solid var(--line);
+  border-radius:15px;
+  color:white;
+  text-align:center;
+  font-size:12px;
+  transition:.3s;
+}
+
+.universe-link:hover{
+  border-color:var(--cyan);
+  color:var(--cyan);
+  transform:translateY(-3px);
+}
+
+/* BUTTONS */
+
 .back-btn{
   margin-top:24px;
   padding:11px 20px;
@@ -506,60 +981,134 @@ main{
   background:#ffffff08;
   color:white;
   border-radius:30px;
-  font-size:12px;
+  font-size:11px;
+  transition:.3s;
 }
+
+.back-btn:hover{
+  border-color:var(--cyan);
+  color:var(--cyan);
+}
+
+/* IMAGE VIEWER */
+
+#imageViewer{
+  position:fixed;
+  inset:0;
+  z-index:300;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  background:#03040aee;
+  padding:20px;
+}
+
+#imageViewer.show{display:flex}
+
+#imageViewer img{
+  max-width:95%;
+  max-height:85vh;
+  object-fit:contain;
+  border-radius:18px;
+  border:1px solid #00f0d077;
+  box-shadow:0 0 35px #00f0d033;
+}
+
+#imageViewer button{
+  position:absolute;
+  top:20px;
+  left:20px;
+  border:1px solid #ffffff44;
+  background:#17182a;
+  color:white;
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  font-size:22px;
+}
+
+/* NAV */
+
 .bottom-nav{
   position:fixed;
-  z-index:30;
-  bottom:14px;
+  z-index:50;
+  bottom:13px;
   left:50%;
   transform:translateX(-50%);
   display:flex;
   gap:5px;
   padding:7px;
   border:1px solid #ffffff20;
-  background:#10131deF;
-  backdrop-filter:blur(18px);
+  background:#111322ed;
+  backdrop-filter:blur(20px);
   border-radius:50px;
-  box-shadow:0 12px 35px #0009;
-  max-width:94%;
+  box-shadow:0 12px 35px #000a;
+  max-width:96%;
+  overflow-x:auto;
+  scrollbar-width:none;
 }
+
+.bottom-nav::-webkit-scrollbar{display:none}
+
 .bottom-nav button{
   border:0;
   background:transparent;
-  color:#9da8bd;
+  color:#a4aec4;
   border-radius:30px;
-  padding:10px 14px;
-  font-size:11px;
+  padding:11px 13px;
+  font-size:10px;
   white-space:nowrap;
   transition:.25s;
 }
+
 .bottom-nav button.active{
-  color:#061016;
-  background:linear-gradient(90deg,var(--cyan),#8aabff);
-  font-weight:800;
+  color:#07121b;
+  background:linear-gradient(100deg,var(--cyan),#8eafff,var(--purple));
+  font-weight:900;
+  box-shadow:0 0 18px #00f0d033;
 }
+
 footer{
   text-align:center;
-  color:#707b91;
+  color:#737f9b;
   font:10px 'Space Grotesk',sans-serif;
   letter-spacing:1px;
   padding:35px 0 15px;
 }
-footer span{color:#a4b1c9}
+
+footer span{color:var(--cyan)}
+
 @media(max-width:650px){
-  .hero{padding:22px;flex-direction:column;align-items:flex-start}
-  .hero-photos{align-self:center;margin-top:12px}
-  .hero-photos img{width:38vw;height:48vw;max-height:210px}
+  .hero{
+    padding:23px;
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  .hero-photos{
+    align-self:center;
+    margin-top:12px;
+  }
+
+  .hero-photos img{
+    width:38vw;
+    height:48vw;
+    max-height:210px;
+  }
+
   .quick-grid{grid-template-columns:1fr 1fr}
   .info-grid{grid-template-columns:1fr}
+  .friends-grid{grid-template-columns:1fr}
   .top-status{font-size:9px}
-  .bottom-nav{width:95%;justify-content:space-around}
-  .bottom-nav button{padding:10px 9px;font-size:10px}
+  .bottom-nav{width:96%;justify-content:flex-start}
+  .bottom-nav button{padding:10px 11px;font-size:10px}
+  .photo-grid img{height:220px}
 }
+
 @media(max-width:380px){
-  .intro-photos img{width:95px;height:115px}
+  .intro-photos img{width:90px;height:110px}
   .quick-grid{grid-template-columns:1fr}
+  .universe-links{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -568,27 +1117,37 @@ footer span{color:#a4b1c9}
 
 <div class="glow one"></div>
 <div class="glow two"></div>
+<div class="glow three"></div>
 
 <!-- INTRO -->
+
 <section id="intro">
   <div class="intro-grid"></div>
-  <div class="orb a"></div>
-  <div class="orb b"></div>
+  <div class="intro-orb a"></div>
+  <div class="intro-orb b"></div>
+  <div class="intro-orb c"></div>
 
   <div class="intro-content">
-    <div class="status"><i></i> SYSTEM INITIALIZING</div>
+
+    <div class="status">
+      <i></i>
+      SYSTEM INITIALIZING
+    </div>
 
     <h1 class="intro-title">SPORTR</h1>
-    <div class="intro-sub">A PERSONAL DIGITAL EXPERIENCE</div>
+
+    <div class="intro-sub">
+      ENTER MY DIGITAL UNIVERSE
+    </div>
 
     <div class="intro-photos">
-      <img src="IMG_20261213_213009_248.jpg" alt="SPORTR photo one">
-      <img src="IMG_20261213_213005_630.jpg" alt="SPORTR photo two">
+      <img src="IMG_20261213_213009_248.jpg" alt="SPORTR">
+      <img src="IMG_20261213_213005_630.jpg" alt="SPORTR">
     </div>
 
     <div class="loading-label">
-      <span>LOADING EXPERIENCE</span>
-      <span>PLEASE WAIT</span>
+      <span>INITIALIZING EXPERIENCE</span>
+      <span>100%</span>
     </div>
 
     <div class="loading-track">
@@ -598,19 +1157,31 @@ footer span{color:#a4b1c9}
     <div class="percent" id="percent">1%</div>
 
     <button class="start-btn" id="startBtn" disabled>
-      ENTER EXPERIENCE
+      ENTER UNIVERSE ↗
     </button>
+
   </div>
 
-  <div class="intro-credit">DEVELOPED BY DOLLAR · @rrrrrux</div>
+  <div class="intro-credit">
+    DEVELOPED BY DOLLAR · @rrrrrux
+  </div>
 </section>
 
 <!-- AUDIO -->
+
 <audio id="song" preload="auto" loop>
   <source src="اوكسجين%20-%20ضلمه%20ودرب%20عاثور_1795812643.m4a" type="audio/mp4">
 </audio>
 
+<!-- IMAGE VIEWER -->
+
+<div id="imageViewer" onclick="closeImage(event)">
+  <button onclick="closeImage()">×</button>
+  <img id="viewerImage" src="" alt="Photo preview">
+</div>
+
 <!-- APP -->
+
 <div id="app">
 
 <header class="topbar">
@@ -621,11 +1192,16 @@ footer span{color:#a4b1c9}
 <main>
 
 <!-- HOME -->
+
 <section class="page active" id="home">
+
   <div class="hero">
+
     <div class="hero-text">
       <div class="eyebrow">WELCOME TO MY WORLD</div>
+
       <h1>HELLO<br><span>SPORTR.</span></h1>
+
       <p>
         عالم خاص، تفاصيل مختلفة، وشخصية ما تشبه غيرها.
         اكتشف المزيد عن حسين من خلال هذه التجربة.
@@ -633,27 +1209,44 @@ footer span{color:#a4b1c9}
     </div>
 
     <div class="hero-photos">
-      <img src="IMG_20261213_213009_248.jpg" alt="Hussein">
-      <img src="IMG_20261213_213005_630.jpg" alt="SPORTR">
+      <img src="IMG_20261213_213009_248.jpg" alt="Hussein" onclick="showImage(this.src)">
+      <img src="IMG_20261213_213005_630.jpg" alt="SPORTR" onclick="showImage(this.src)">
     </div>
+
+  </div>
+
+  <div class="live-strip">
+    <div class="live-indicator">
+      <span class="live-dot"></span>
+      SPORTR SYSTEM ACTIVE
+    </div>
+
+    <div class="live-clock" id="liveClock">00:00:00</div>
   </div>
 
   <div class="section-heading">
     <h2>استكشف العالم</h2>
-    <small>EXPLORE</small>
+    <small>EXPLORE MY WORLD</small>
   </div>
 
   <div class="quick-grid">
+
     <button class="quick-card" onclick="openPage('about')">
       <div class="quick-icon">✦</div>
       <h3>من أنا؟</h3>
       <p>تعرف على حسين وتفاصيله.</p>
     </button>
 
+    <button class="quick-card" onclick="openPage('friends')">
+      <div class="quick-icon">♧</div>
+      <h3>جماعتي</h3>
+      <p>الأصدقاء والأشخاص المميزون.</p>
+    </button>
+
     <button class="quick-card" onclick="openPage('social')">
       <div class="quick-icon">⌁</div>
       <h3>التواصل</h3>
-      <p>الحسابات وروابط التواصل.</p>
+      <p>حساباتي وروابط التواصل.</p>
     </button>
 
     <button class="quick-card" onclick="openPage('music')">
@@ -671,26 +1264,49 @@ footer span{color:#a4b1c9}
     <button class="quick-card" onclick="openPage('photos')">
       <div class="quick-icon">▧</div>
       <h3>الصور</h3>
-      <p>لقطات من عالمي.</p>
+      <p>لحظات من عالمي.</p>
     </button>
 
-    <button class="quick-card" onclick="openPage('about')">
-      <div class="quick-icon">↗</div>
-      <h3>اكتشفني</h3>
-      <p>تفاصيل أكثر عن شخصيتي.</p>
+    <button class="quick-card" onclick="openPage('universe')">
+      <div class="quick-icon">✧</div>
+      <h3>SPORTR UNIVERSE</h3>
+      <p>اكتشف عالم SPORTR.</p>
     </button>
+
   </div>
+
 </section>
 
 <!-- ABOUT -->
+
 <section class="page" id="about">
+
   <div class="page-banner">
     <div class="eyebrow">01 / PERSONAL PROFILE</div>
     <h1>ABOUT ME</h1>
     <p>كل شخص عنده قصة، وهذه بعض التفاصيل عن صاحب هذا العالم.</p>
   </div>
 
+  <div class="digital-id">
+    <div class="id-label">SPORTR DIGITAL IDENTITY</div>
+
+    <div class="id-name">حسين</div>
+
+    <div class="id-user">@SPORTR</div>
+
+    <div class="id-footer">
+      <span>PERSONAL IDENTITY</span>
+      <span>SPORTR · 2026</span>
+    </div>
+  </div>
+
+  <div class="section-heading">
+    <h2>معلومات شخصية</h2>
+    <small>PROFILE</small>
+  </div>
+
   <div class="info-grid">
+
     <div class="info-box">
       <small>FULL NAME</small>
       <h3>حسين</h3>
@@ -714,15 +1330,62 @@ footer span{color:#a4b1c9}
       <h3>الأهوازي</h3>
       <p>خوزستان.</p>
     </div>
+
   </div>
 
   <button class="back-btn" onclick="openPage('home')">← العودة للرئيسية</button>
+
+</section>
+
+<!-- FRIENDS -->
+
+<section class="page" id="friends">
+
+  <div class="page-banner">
+    <div class="eyebrow">02 / MY PEOPLE</div>
+    <h1>MY FRIENDS</h1>
+    <p>أشخاص مميزون لهم مكانهم الخاص في عالم SPORTR.</p>
+  </div>
+
+  <div class="section-heading">
+    <h2>قائمة الأصدقاء</h2>
+    <small>FRIEND LIST</small>
+  </div>
+
+  <div class="friends-grid">
+
+    <a class="friend-card"
+       href="https://t.me/rrrrrux"
+       target="_blank"
+       rel="noopener">
+
+      <div class="friend-number">01</div>
+
+      <div class="friend-details">
+        <h3>دولار</h3>
+        <p>@rrrrrux</p>
+      </div>
+
+      <div class="friend-open">↗</div>
+
+    </a>
+
+  </div>
+
+  <div class="friends-note">
+    ✦ MY CIRCLE · قائمة الأشخاص المميزين في عالم SPORTR.
+  </div>
+
+  <button class="back-btn" onclick="openPage('home')">← العودة للرئيسية</button>
+
 </section>
 
 <!-- SOCIAL -->
+
 <section class="page" id="social">
+
   <div class="page-banner">
-    <div class="eyebrow">02 / CONNECT</div>
+    <div class="eyebrow">03 / CONNECT</div>
     <h1>LET'S CONNECT</h1>
     <p>تواصل معي من خلال حسابي الرسمي.</p>
   </div>
@@ -732,97 +1395,203 @@ footer span{color:#a4b1c9}
       <h3>TELEGRAM</h3>
       <p>@dg_5n</p>
     </div>
-    <a class="telegram-link" href="https://t.me/dg_5n" target="_blank" rel="noopener">
+
+    <a class="telegram-link"
+       href="https://t.me/dg_5n"
+       target="_blank"
+       rel="noopener">
       OPEN PROFILE ↗
     </a>
   </div>
 
   <button class="back-btn" onclick="openPage('home')">← العودة للرئيسية</button>
+
 </section>
 
 <!-- MUSIC -->
+
 <section class="page" id="music">
+
   <div class="page-banner">
-    <div class="eyebrow">03 / MY SOUNDTRACK</div>
+    <div class="eyebrow">04 / MY SOUNDTRACK</div>
     <h1>MY MUSIC</h1>
     <p>لكل شخص أغنية تحمل له إحساساً مختلفاً.</p>
   </div>
 
   <div class="music-panel" id="musicPanel">
-    <img class="music-disc" src="IMG_20261213_213009_248.jpg" alt="Music cover">
+
+    <img class="music-disc"
+         src="IMG_20261213_213009_248.jpg"
+         alt="Music cover">
 
     <div class="music-info">
       <h3>ضلمة ودرب عاثور</h3>
       <p>OXYGEN · MY FAVORITE SONG</p>
+
+      <div class="visualizer">
+        <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+        <span></span>
+      </div>
     </div>
 
     <button class="music-btn" id="musicBtn" onclick="toggleMusic()">
       ▶ تشغيل
     </button>
+
   </div>
 
   <button class="back-btn" onclick="openPage('home')">← العودة للرئيسية</button>
+
 </section>
 
 <!-- LOCATION -->
+
 <section class="page" id="location">
+
   <div class="page-banner">
-    <div class="eyebrow">04 / MY LOCATION</div>
+    <div class="eyebrow">05 / MY LOCATION</div>
     <h1>MY PLACE</h1>
     <p>المكان الذي أنتمي إليه.</p>
   </div>
 
   <div class="location-box">
     <h2>AHVAZ</h2>
+
     <p>
       الأهوازي، خوزستان<br>
       LOCATION · IRAN
     </p>
+
+    <a class="map-link"
+       href="https://www.google.com/maps/search/?api=1&query=Ahvaz+Khuzestan+Iran"
+       target="_blank"
+       rel="noopener">
+      EXPLORE LOCATION ↗
+    </a>
   </div>
 
   <button class="back-btn" onclick="openPage('home')">← العودة للرئيسية</button>
+
 </section>
 
 <!-- PHOTOS -->
+
 <section class="page" id="photos">
+
   <div class="page-banner">
-    <div class="eyebrow">05 / PERSONAL MOMENTS</div>
+    <div class="eyebrow">06 / PERSONAL MOMENTS</div>
     <h1>MY MOMENTS</h1>
     <p>صور مختارة من عالم SPORTR.</p>
   </div>
 
-  <div class="hero-photos" style="justify-content:center;flex-wrap:wrap">
-    <img src="IMG_20261213_213009_248.jpg" alt="SPORTR photo">
-    <img src="IMG_20261213_213005_630.jpg" alt="SPORTR photo">
+  <div class="photo-grid">
+
+    <img src="IMG_20261213_213009_248.jpg"
+         alt="SPORTR photo"
+         onclick="showImage(this.src)">
+
+    <img src="IMG_20261213_213005_630.jpg"
+         alt="SPORTR photo"
+         onclick="showImage(this.src)">
+
   </div>
 
   <button class="back-btn" onclick="openPage('home')">← العودة للرئيسية</button>
+
+</section>
+
+<!-- UNIVERSE -->
+
+<section class="page" id="universe">
+
+  <div class="page-banner">
+    <div class="eyebrow">07 / SECRET DIMENSION</div>
+    <h1>SPORTR UNIVERSE</h1>
+    <p>عالم مختلف، تجربة مختلفة، تفاصيل تنتظر اكتشافك.</p>
+  </div>
+
+  <div class="universe-box">
+
+    <div class="universe-ring"></div>
+    <div class="universe-ring r2"></div>
+
+    <div class="universe-core">SPORTR</div>
+
+    <div class="universe-caption">
+      WELCOME TO MY UNIVERSE
+    </div>
+
+  </div>
+
+  <div class="section-heading">
+    <h2>بوابات العالم</h2>
+    <small>DISCOVER</small>
+  </div>
+
+  <div class="universe-links">
+
+    <button class="universe-link" onclick="openPage('about')">
+      ✦ هويتي الشخصية
+    </button>
+
+    <button class="universe-link" onclick="openPage('friends')">
+      ♧ جماعتي
+    </button>
+
+    <button class="universe-link" onclick="openPage('music')">
+      ♫ عالمي الموسيقي
+    </button>
+
+    <button class="universe-link" onclick="openPage('photos')">
+      ▧ ذكرياتي
+    </button>
+
+  </div>
+
+  <button class="back-btn" onclick="openPage('home')">← العودة للرئيسية</button>
+
 </section>
 
 <footer>
-  <span>SPORTR</span> · PERSONAL EXPERIENCE · 2026
+  <span>SPORTR</span> · PERSONAL DIGITAL UNIVERSE · 2026
   <br><br>
   DEVELOPED BY DOLLAR · @rrrrrux
 </footer>
 
 </main>
 
+<!-- BOTTOM NAV -->
+
 <nav class="bottom-nav">
+
   <button class="active" data-page="home" onclick="openPage('home')">الرئيسية</button>
+
   <button data-page="about" onclick="openPage('about')">عني</button>
+
+  <button data-page="friends" onclick="openPage('friends')">جماعتي</button>
+
   <button data-page="social" onclick="openPage('social')">التواصل</button>
+
   <button data-page="music" onclick="openPage('music')">الموسيقى</button>
-  <button data-page="location" onclick="openPage('location')">الموقع</button>
+
+  <button data-page="universe" onclick="openPage('universe')">العالم</button>
+
 </nav>
 
 </div>
 
 <script>
+/* ELEMENTS */
+
 const intro = document.getElementById('intro');
 const app = document.getElementById('app');
+
 const loadingFill = document.getElementById('loadingFill');
 const percent = document.getElementById('percent');
 const startBtn = document.getElementById('startBtn');
+
 const song = document.getElementById('song');
 const musicBtn = document.getElementById('musicBtn');
 const musicPanel = document.getElementById('musicPanel');
@@ -830,71 +1599,174 @@ const musicPanel = document.getElementById('musicPanel');
 let progress = 1;
 let entered = false;
 
+/* LOADING 1 - 100 */
+
 const loadingTimer = setInterval(() => {
+
   if(progress < 100){
+
     progress++;
+
     loadingFill.style.width = progress + '%';
     percent.textContent = progress + '%';
+
   }else{
+
     clearInterval(loadingTimer);
+
     percent.textContent = '100%';
     startBtn.disabled = false;
-    startBtn.textContent = 'ENTER EXPERIENCE';
-  }
-}, 45);
 
-startBtn.addEventListener('click', startExperience);
+  }
+
+},45);
+
+/* ENTER */
+
+startBtn.addEventListener('click',startExperience);
 
 function startExperience(){
-  if(entered) return;
+
+  if(entered)return;
+
   entered = true;
 
   intro.classList.add('hide');
   app.classList.add('ready');
 
   song.play().then(() => {
+
     updateMusicUI();
+
   }).catch(() => {
+
     musicBtn.textContent = '▶ تشغيل';
+
   });
+
 }
 
+/* PAGE NAVIGATION */
+
 function openPage(pageId){
+
   document.querySelectorAll('.page').forEach(page => {
+
     page.classList.remove('active');
+
   });
 
   const target = document.getElementById(pageId);
+
   if(target){
+
     target.classList.add('active');
+
   }
 
   document.querySelectorAll('.bottom-nav button').forEach(button => {
-    button.classList.toggle('active', button.dataset.page === pageId);
+
+    button.classList.toggle(
+      'active',
+      button.dataset.page === pageId
+    );
+
   });
 
-  window.scrollTo({top:0,behavior:'smooth'});
+  window.scrollTo({
+    top:0,
+    behavior:'smooth'
+  });
+
 }
 
+/* MUSIC */
+
 function toggleMusic(){
+
   if(song.paused){
+
     song.play().then(updateMusicUI).catch(() => {
+
       musicBtn.textContent = 'تعذر التشغيل';
+
     });
+
   }else{
+
     song.pause();
+
     updateMusicUI();
+
   }
+
 }
 
 function updateMusicUI(){
+
   const playing = !song.paused;
+
   musicBtn.textContent = playing ? 'Ⅱ إيقاف' : '▶ تشغيل';
-  musicPanel.classList.toggle('playing', playing);
+
+  musicPanel.classList.toggle('playing',playing);
+
 }
 
-song.addEventListener('play', updateMusicUI);
-song.addEventListener('pause', updateMusicUI);
+song.addEventListener('play',updateMusicUI);
+song.addEventListener('pause',updateMusicUI);
+
+/* LIVE CLOCK */
+
+function updateClock(){
+
+  const now = new Date();
+
+  const time = now.toLocaleTimeString('en-GB',{
+    hour12:false
+  });
+
+  document.getElementById('liveClock').textContent = time;
+
+}
+
+updateClock();
+
+setInterval(updateClock,1000);
+
+/* PHOTO VIEWER */
+
+function showImage(src){
+
+  const viewer = document.getElementById('imageViewer');
+
+  document.getElementById('viewerImage').src = src;
+
+  viewer.classList.add('show');
+
+}
+
+function closeImage(event){
+
+  if(!event || event.target.id === 'imageViewer' || event.target.tagName === 'BUTTON'){
+
+    document.getElementById('imageViewer').classList.remove('show');
+
+  }
+
+}
+
+/* ESCAPE KEY */
+
+document.addEventListener('keydown',event => {
+
+  if(event.key === 'Escape'){
+
+    document.getElementById('imageViewer').classList.remove('show');
+
+  }
+
+});
+
 </script>
 
 </body>
