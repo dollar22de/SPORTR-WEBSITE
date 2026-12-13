@@ -4,1187 +4,898 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#070812">
-<title>SPORTR — Digital Universe</title>
+<meta name="theme-color" content="#08090e">
+<title>SPORTR | Personal Experience</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Orbitron:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
 :root{
- --bg:#070812;
- --panel:#101323;
- --blue:#35c8ff;
- --purple:#a855f7;
- --pink:#e879f9;
- --white:#f8f8ff;
- --muted:#9298b4;
- --line:rgba(255,255,255,.1);
+  --bg:#08090e;
+  --panel:#11131d;
+  --cyan:#00e5ff;
+  --blue:#3478ff;
+  --violet:#9b5cff;
+  --white:#f5f7ff;
+  --muted:#9299ac;
+  --line:rgba(255,255,255,.1);
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
- background:var(--bg);
- color:var(--white);
- font-family:'Cairo',sans-serif;
- min-height:100vh;
- overflow-x:hidden;
+
+*{box-sizing:border-box}
+html,body{
+  margin:0;
+  min-height:100%;
+  background:var(--bg);
+  color:var(--white);
+  font-family:'Alexandria',sans-serif;
+  overflow-x:hidden;
 }
-button,a{-webkit-tap-highlight-color:transparent}
 button{font:inherit;cursor:pointer}
-a{color:inherit}
-button:focus-visible,a:focus-visible{
- outline:2px solid var(--blue);
- outline-offset:4px;
-}
+a{color:inherit;text-decoration:none}
+
 body:before{
- content:"";
- position:fixed;
- inset:0;
- z-index:-5;
- background:
- radial-gradient(ellipse at 15% 15%,#792bd52a,transparent 40%),
- radial-gradient(ellipse at 85% 80%,#087db52b,transparent 42%),
- #070812;
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  opacity:.18;
+  background-image:
+    linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:45px 45px;
 }
-body:after{
- content:"";
- position:fixed;
- inset:0;
- z-index:-4;
- pointer-events:none;
- opacity:.12;
- background-image:
- linear-gradient(#fff 1px,transparent 1px),
- linear-gradient(90deg,#fff 1px,transparent 1px);
- background-size:65px 65px;
- mask-image:linear-gradient(to bottom,black,transparent 85%);
+
+.glow{
+  position:fixed;
+  width:420px;
+  height:420px;
+  border-radius:50%;
+  filter:blur(130px);
+  opacity:.17;
+  pointer-events:none;
+  z-index:0;
 }
-.ambient{
- position:fixed;
- width:320px;height:320px;
- border-radius:50%;
- filter:blur(110px);
- opacity:.15;
- pointer-events:none;
- z-index:-2;
- animation:ambient 12s ease-in-out infinite alternate;
-}
-.ambient.a{background:#963cff;top:5%;left:-180px}
-.ambient.b{background:#008cff;bottom:0;right:-180px;animation-delay:-5s}
-@keyframes ambient{
- to{transform:translate(90px,60px) scale(1.3);opacity:.24}
-}
-.noise{
- position:fixed;inset:0;z-index:20;
- pointer-events:none;opacity:.035;
- background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
-}
+.glow.one{background:var(--cyan);top:-200px;right:-120px}
+.glow.two{background:var(--violet);bottom:-200px;left:-120px}
 
 /* INTRO */
-.screen{display:none;min-height:100vh}
-.screen.active{display:block;animation:screenIn .65s ease both}
-@keyframes screenIn{
- from{opacity:0;transform:translateY(15px)}
- to{opacity:1;transform:translateY(0)}
-}
 #intro{
- min-height:100svh;
- display:flex;
- align-items:center;
- justify-content:center;
- text-align:center;
- position:relative;
- overflow:hidden;
- padding:35px 20px 75px;
- background:
- linear-gradient(180deg,#08091420 0%,#08091455 55%,#070812 100%);
+  position:fixed;
+  inset:0;
+  z-index:100;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:
+    radial-gradient(circle at 50% 45%,#17233a 0%,#0a0d17 48%,#05060a 100%);
+  transition:opacity .9s,visibility .9s;
+  overflow:hidden;
 }
-#intro:not(.active){display:none}
-.sky{
- position:absolute;inset:0;
- background:
- radial-gradient(circle at 50% 25%,#6c4dff26,transparent 32%),
- radial-gradient(circle at 50% 70%,#008dff20,transparent 40%);
+#intro.hide{
+  opacity:0;
+  visibility:hidden;
 }
-.stars{
- position:absolute;inset:0;pointer-events:none;
- background-image:
- radial-gradient(2px 2px at 10% 20%,#fff9 50%,transparent 100%),
- radial-gradient(1px 1px at 30% 60%,#fff8 50%,transparent 100%),
- radial-gradient(2px 2px at 70% 18%,#fff8 50%,transparent 100%),
- radial-gradient(1px 1px at 85% 55%,#fff9 50%,transparent 100%),
- radial-gradient(2px 2px at 55% 40%,#fff7 50%,transparent 100%);
- background-size:260px 230px;
- animation:starsMove 28s linear infinite;
+.intro-grid{
+  position:absolute;
+  inset:0;
+  background-image:
+    linear-gradient(rgba(0,229,255,.07) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,229,255,.07) 1px,transparent 1px);
+  background-size:55px 55px;
+  mask-image:linear-gradient(transparent,black 30%,black 70%,transparent);
+  animation:gridMove 18s linear infinite;
 }
-@keyframes starsMove{to{transform:translateY(-230px)}}
-.city{
- position:absolute;
- bottom:0;left:0;right:0;
- height:43%;
- display:flex;
- align-items:flex-end;
- justify-content:space-around;
- gap:5px;
- opacity:.72;
- pointer-events:none;
+@keyframes gridMove{
+  to{background-position:55px 55px}
 }
-.building{
- position:relative;
- width:12%;
- height:var(--h);
- background:linear-gradient(180deg,#1c2442,#090b18);
- border:1px solid #8c7bff30;
- border-bottom:0;
- box-shadow:0 0 35px #2968ff12;
+.orb{
+  position:absolute;
+  width:300px;
+  height:300px;
+  border-radius:50%;
+  filter:blur(80px);
+  opacity:.2;
+  animation:orbMove 8s ease-in-out infinite alternate;
 }
-.building:before{
- content:"";
- position:absolute;inset:12px 7px;
- background:
- repeating-linear-gradient(0deg,transparent 0 14px,#52caff65 15px 17px),
- repeating-linear-gradient(90deg,transparent 0 13px,#a855f744 14px 16px);
- animation:windowGlow 4s ease-in-out infinite alternate;
+.orb.a{background:var(--cyan);top:8%;left:5%}
+.orb.b{background:var(--violet);bottom:5%;right:5%;animation-delay:2s}
+@keyframes orbMove{
+  to{transform:translate(35px,-25px) scale(1.2)}
 }
-.building:nth-child(2n):before{animation-delay:-2s}
-@keyframes windowGlow{to{opacity:.18}}
 .intro-content{
- position:relative;z-index:3;
- width:min(850px,100%);
+  width:min(92%,570px);
+  position:relative;
+  z-index:2;
+  text-align:center;
+  padding:25px 15px;
 }
-.intro-tag{
- display:inline-flex;
- align-items:center;
- gap:10px;
- padding:8px 15px;
- border:1px solid #57cfff44;
- border-radius:30px;
- background:#111b2d99;
- color:#8bdfff;
- font:10px Orbitron;
- letter-spacing:2px;
- margin-bottom:22px;
+.status{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  padding:8px 15px;
+  border:1px solid #00e5ff55;
+  border-radius:50px;
+  color:#9cefff;
+  font-size:10px;
+  letter-spacing:2px;
+  background:#00e5ff0c;
 }
-.status-dot{
- width:7px;height:7px;border-radius:50%;
- background:#55f4ba;
- box-shadow:0 0 13px #55f4ba;
+.status i{
+  width:7px;height:7px;
+  background:#00e5ff;
+  border-radius:50%;
+  box-shadow:0 0 12px #00e5ff;
+  animation:pulse 1s infinite;
 }
+@keyframes pulse{50%{opacity:.3}}
 .intro-title{
- font:900 clamp(46px,12vw,105px)/1.1 Orbitron,sans-serif;
- letter-spacing:3px;
- background:linear-gradient(100deg,#fff 5%,#bca0ff 48%,#45d8ff 95%);
- -webkit-background-clip:text;
- background-clip:text;
- color:transparent;
- filter:drop-shadow(0 0 25px #6f72ff55);
- animation:titleFloat 5s ease-in-out infinite;
-}
-@keyframes titleFloat{
- 50%{transform:translateY(-9px)}
+  font:900 clamp(3.2rem,13vw,6.5rem) 'Orbitron',sans-serif;
+  letter-spacing:.1em;
+  margin:25px 0 8px;
+  background:linear-gradient(100deg,#fff,#00e5ff 45%,#a56aff);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  filter:drop-shadow(0 0 25px #00cfff55);
 }
 .intro-sub{
- margin:13px 0 27px;
- color:#b7bad0;
- font-size:12px;
- letter-spacing:3px;
+  color:#aeb9d1;
+  font:500 11px 'Space Grotesk',sans-serif;
+  letter-spacing:4px;
+  margin-bottom:25px;
 }
 .intro-photos{
- display:flex;
- justify-content:center;
- align-items:center;
- gap:17px;
- direction:ltr;
- margin:0 auto 32px;
+  display:flex;
+  justify-content:center;
+  gap:13px;
+  margin:0 auto 25px;
 }
-.intro-photo{
- width:min(34vw,205px);
- max-width:205px;
- padding:4px;
- border-radius:22px;
- background:linear-gradient(145deg,var(--blue),var(--purple),var(--pink));
- box-shadow:0 0 40px #7049ff38,0 22px 60px #0009;
- position:relative;
- overflow:hidden;
+.intro-photos img{
+  width:112px;
+  height:132px;
+  object-fit:cover;
+  border-radius:17px;
+  border:1px solid #00dfff88;
+  box-shadow:0 0 25px #00dfff22;
+  transform:rotate(-3deg);
 }
-.intro-photo:first-child{transform:rotate(-5deg) translateY(7px)}
-.intro-photo:last-child{transform:rotate(5deg) translateY(-5px)}
-.intro-photo img{
- width:100%;
- display:block;
- aspect-ratio:3/4;
- object-fit:cover;
- border-radius:18px;
+.intro-photos img+img{
+  transform:rotate(3deg);
+  border-color:#a56aff88;
+  box-shadow:0 0 25px #a56aff22;
 }
-.intro-photo:after{
- content:"";
- position:absolute;inset:0;
- background:linear-gradient(135deg,#ffffff20,transparent 45%);
- pointer-events:none;
+.loading-label{
+  display:flex;
+  justify-content:space-between;
+  color:#aab5c9;
+  font:11px 'Space Grotesk',sans-serif;
+  margin-bottom:9px;
 }
-.intro-line{
- width:95px;height:2px;margin:0 auto 22px;
- background:linear-gradient(90deg,transparent,var(--blue),var(--purple),transparent);
- box-shadow:0 0 15px var(--blue);
+.loading-track{
+  height:7px;
+  border-radius:20px;
+  background:#ffffff14;
+  overflow:hidden;
+  border:1px solid #ffffff13;
 }
-.start-button{
- position:relative;
- border:1px solid #9d7affaa;
- border-radius:50px;
- padding:15px 34px;
- color:#fff;
- font:700 11px Orbitron;
- letter-spacing:1.5px;
- background:linear-gradient(110deg,#762fbc,#245fa8);
- box-shadow:0 0 35px #7543e566;
- transition:.3s;
- overflow:hidden;
+.loading-fill{
+  width:1%;
+  height:100%;
+  border-radius:20px;
+  background:linear-gradient(90deg,var(--blue),var(--cyan),var(--violet));
+  box-shadow:0 0 18px var(--cyan);
+  transition:width .07s linear;
 }
-.start-button:before{
- content:"";
- position:absolute;top:0;left:-100%;
- width:70%;height:100%;
- background:linear-gradient(90deg,transparent,#ffffff45,transparent);
- transform:skewX(-20deg);
- transition:.6s;
+.percent{
+  font:700 34px 'Orbitron',sans-serif;
+  margin:17px 0;
+  color:#fff;
+  text-shadow:0 0 18px var(--cyan);
 }
-.start-button:hover:before{left:130%}
-.start-button:hover{transform:translateY(-4px);box-shadow:0 0 55px #7543e5aa}
-.intro-foot{
- position:absolute;bottom:22px;left:0;right:0;
- color:#777d99;font:9px Orbitron;letter-spacing:2px;
+.start-btn{
+  padding:14px 30px;
+  border:1px solid #00e5ff88;
+  color:white;
+  background:linear-gradient(100deg,#1260a8,#6535a6);
+  border-radius:50px;
+  font:700 12px 'Orbitron',sans-serif;
+  letter-spacing:2px;
+  box-shadow:0 0 25px #00cfff33;
+  transition:.3s;
 }
-
-/* MAIN HEADER */
-header{
- height:76px;
- padding:0 clamp(17px,5vw,65px);
- display:flex;
- align-items:center;
- justify-content:space-between;
- border-bottom:1px solid var(--line);
- background:#090b18d9;
- backdrop-filter:blur(20px);
- position:sticky;top:0;z-index:30;
+.start-btn:disabled{
+  opacity:0;
+  pointer-events:none;
 }
-.logo{
- font:900 21px Orbitron;
- letter-spacing:3px;
+.start-btn:not(:disabled):hover{
+  transform:scale(1.06);
+  box-shadow:0 0 35px #00dfff77;
 }
-.logo span{color:var(--blue)}
-.header-profile{
- display:flex;align-items:center;gap:11px;
- color:#c6c9dc;font-size:11px;
-}
-.header-profile img{
- width:39px;height:39px;
- border-radius:50%;
- object-fit:cover;
- border:2px solid var(--purple);
- padding:2px;
-}
-.header-state{
- font:9px Orbitron;
- letter-spacing:1px;
- color:#65e5b5;
-}
-.container{
- width:min(1160px,92%);
- margin:auto;
- padding:38px 0 90px;
+.intro-credit{
+  position:absolute;
+  bottom:18px;
+  left:0;right:0;
+  color:#78849b;
+  font:10px 'Space Grotesk',sans-serif;
+  letter-spacing:1px;
 }
 
-/* HERO */
+/* APP */
+#app{
+  position:relative;
+  z-index:1;
+  opacity:0;
+  visibility:hidden;
+  transition:opacity .8s;
+  min-height:100vh;
+}
+#app.ready{
+  opacity:1;
+  visibility:visible;
+}
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:20;
+  height:72px;
+  padding:0 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:#08090edc;
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--line);
+}
+.brand{
+  font:900 21px 'Orbitron',sans-serif;
+  letter-spacing:3px;
+  color:white;
+  text-shadow:0 0 18px var(--cyan);
+}
+.brand span{color:var(--cyan)}
+.top-status{
+  font:10px 'Space Grotesk',sans-serif;
+  color:#9ca9bd;
+  letter-spacing:1px;
+}
+.top-status b{color:#00e5ff}
+
+main{
+  width:min(1120px,92%);
+  margin:auto;
+  padding:35px 0 90px;
+}
+.page{
+  display:none;
+  animation:pageIn .55s ease both;
+}
+.page.active{display:block}
+@keyframes pageIn{
+  from{opacity:0;transform:translateY(18px)}
+  to{opacity:1;transform:none}
+}
+
+/* HOME */
 .hero{
- min-height:470px;
- position:relative;
- overflow:hidden;
- display:grid;
- grid-template-columns:1fr 1fr;
- align-items:center;
- gap:35px;
- padding:clamp(22px,5vw,58px);
- border:1px solid #ffffff18;
- border-radius:30px;
- background:
- linear-gradient(120deg,#17152beF,#101a2deF);
- box-shadow:0 30px 100px #0007;
-}
-.hero:before{
- content:"";
- position:absolute;
- width:400px;height:400px;
- border-radius:50%;
- background:#8b35d5;
- filter:blur(130px);
- opacity:.17;
- top:-230px;right:-100px;
+  position:relative;
+  overflow:hidden;
+  border:1px solid #ffffff18;
+  border-radius:28px;
+  padding:35px;
+  min-height:300px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:25px;
+  background:
+    radial-gradient(circle at 15% 20%,#00dfff25,transparent 40%),
+    radial-gradient(circle at 90% 90%,#965cff24,transparent 35%),
+    linear-gradient(130deg,#151a2a,#0d101b 70%);
+  box-shadow:0 25px 70px #0008;
 }
 .hero:after{
- content:"";
- position:absolute;
- width:350px;height:350px;
- border-radius:50%;
- background:#087dce;
- filter:blur(130px);
- opacity:.13;
- bottom:-230px;left:-100px;
+  content:"";
+  position:absolute;
+  width:280px;height:280px;
+  border:1px solid #00dfff20;
+  border-radius:50%;
+  right:-110px;bottom:-170px;
+  box-shadow:0 0 0 35px #00dfff08,0 0 0 70px #00dfff05;
 }
 .hero-text{position:relative;z-index:2}
 .eyebrow{
- font:10px Orbitron;
- color:var(--blue);
- letter-spacing:3px;
- margin-bottom:17px;
+  color:var(--cyan);
+  font:600 11px 'Space Grotesk',sans-serif;
+  letter-spacing:3px;
 }
 .hero h1{
- font-size:clamp(37px,6vw,70px);
- line-height:1.25;
- font-weight:900;
+  font:900 clamp(2.5rem,8vw,5.5rem) 'Orbitron',sans-serif;
+  letter-spacing:3px;
+  margin:14px 0;
+  line-height:1.1;
 }
-.gradient-text{
- background:linear-gradient(90deg,#b58aff,#4ad7ff);
- -webkit-background-clip:text;
- background-clip:text;
- color:transparent;
+.hero h1 span{
+  background:linear-gradient(90deg,var(--cyan),var(--violet));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
 }
-.hero-desc{
- color:var(--muted);
- font-size:13px;
- line-height:2.2;
- margin-top:17px;
- max-width:450px;
-}
-.hero-actions{
- display:flex;gap:11px;flex-wrap:wrap;
- margin-top:27px;
-}
-.primary-btn,.secondary-btn{
- border-radius:12px;
- padding:12px 21px;
- font-size:12px;
- font-weight:800;
- transition:.25s;
-}
-.primary-btn{
- border:0;color:white;
- background:linear-gradient(100deg,#8437d3,#216cba);
- box-shadow:0 9px 28px #7533b644;
-}
-.secondary-btn{
- border:1px solid #ffffff30;
- color:#e8e8f5;
- background:#ffffff09;
-}
-.primary-btn:hover,.secondary-btn:hover{
- transform:translateY(-4px);
+.hero p{
+  color:#aeb8ca;
+  line-height:2;
+  font-size:13px;
+  max-width:390px;
 }
 .hero-photos{
- position:relative;z-index:2;
- display:flex;align-items:center;
- justify-content:center;
- gap:15px;direction:ltr;
+  display:flex;
+  gap:13px;
+  position:relative;
+  z-index:2;
 }
-.hero-photo{
- width:46%;max-width:230px;
- padding:5px;
- border-radius:25px;
- background:linear-gradient(145deg,var(--blue),var(--purple),var(--pink));
- box-shadow:0 20px 55px #0009,0 0 35px #7b4aff35;
- position:relative;
+.hero-photos img{
+  width:clamp(100px,19vw,175px);
+  height:clamp(145px,25vw,225px);
+  object-fit:cover;
+  border-radius:20px;
+  border:1px solid #00e5ff88;
+  box-shadow:0 0 30px #00dfff22;
+  transform:rotate(-4deg);
 }
-.hero-photo:nth-child(1){transform:rotate(-5deg) translateY(12px)}
-.hero-photo:nth-child(2){transform:rotate(5deg) translateY(-12px)}
-.hero-photo img{
- display:block;width:100%;
- aspect-ratio:3/4;
- object-fit:cover;
- border-radius:20px;
+.hero-photos img+img{
+  transform:rotate(4deg) translateY(12px);
+  border-color:#a56aff88;
 }
-.photo-number{
- position:absolute;
- bottom:13px;left:12px;
- background:#080a17d9;
- border:1px solid #ffffff22;
- padding:6px 10px;
- border-radius:20px;
- font:9px Orbitron;
- color:#dceaff;
-}
-
-/* SECTION HEAD */
 .section-heading{
- display:flex;
- align-items:end;
- justify-content:space-between;
- gap:15px;
- margin:52px 0 20px;
+  display:flex;
+  align-items:center;
+  gap:13px;
+  margin:38px 0 18px;
 }
-.section-heading h2{font-size:22px}
+.section-heading:before{
+  content:"";
+  width:4px;height:27px;
+  border-radius:10px;
+  background:linear-gradient(var(--cyan),var(--violet));
+  box-shadow:0 0 15px var(--cyan);
+}
+.section-heading h2{
+  margin:0;
+  font-size:18px;
+  font-weight:700;
+}
 .section-heading small{
- color:var(--muted);
- font:9px Orbitron;
- letter-spacing:2px;
+  color:#7d8ba5;
+  font:10px 'Space Grotesk',sans-serif;
+  letter-spacing:2px;
 }
+.quick-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:13px;
+}
+.quick-card{
+  border:1px solid var(--line);
+  background:linear-gradient(145deg,#171b2b,#0d1019);
+  border-radius:18px;
+  padding:20px 17px;
+  transition:.3s;
+  text-align:right;
+  color:white;
+}
+.quick-card:hover{
+  transform:translateY(-5px);
+  border-color:#00dfff77;
+  box-shadow:0 12px 35px #00dfff12;
+}
+.quick-icon{
+  width:40px;height:40px;
+  display:grid;place-items:center;
+  border-radius:13px;
+  background:#00dfff14;
+  color:var(--cyan);
+  font-size:19px;
+  margin-bottom:15px;
+}
+.quick-card h3{font-size:14px;margin:0 0 7px}
+.quick-card p{font-size:11px;color:var(--muted);margin:0;line-height:1.8}
 
-/* NAV CARDS */
-.nav-grid{
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:14px;
+/* INNER PAGES */
+.page-banner{
+  padding:28px;
+  border-radius:24px;
+  border:1px solid var(--line);
+  background:linear-gradient(120deg,#151c30,#10101c);
+  margin-bottom:20px;
 }
-.nav-card{
- min-height:155px;
- text-align:right;
- padding:21px 19px;
- border:1px solid #ffffff17;
- border-radius:20px;
- color:#fff;
- background:linear-gradient(145deg,#191a30,#101322);
- transition:.3s;
- position:relative;
- overflow:hidden;
+.page-banner h1{
+  font:800 clamp(25px,6vw,43px) 'Orbitron',sans-serif;
+  margin:10px 0;
 }
-.nav-card:before{
- content:"";
- position:absolute;
- width:130px;height:130px;
- border-radius:50%;
- background:var(--tone);
- filter:blur(55px);
- opacity:.17;
- left:-40px;bottom:-50px;
+.page-banner p{color:#aab4c9;font-size:13px;line-height:2}
+.info-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:14px;
 }
-.nav-card:hover{
- transform:translateY(-8px);
- border-color:var(--tone);
- box-shadow:0 18px 45px #0007;
+.info-box{
+  padding:22px;
+  border:1px solid var(--line);
+  background:#11141f;
+  border-radius:18px;
 }
-.card-icon{
- display:grid;place-items:center;
- width:43px;height:43px;
- border-radius:13px;
- background:color-mix(in srgb,var(--tone) 17%,transparent);
- color:var(--tone);
- font-size:23px;
- margin-bottom:14px;
+.info-box small{
+  color:var(--cyan);
+  font:11px 'Space Grotesk',sans-serif;
+  letter-spacing:1px;
 }
-.nav-card strong{display:block;font-size:14px}
-.nav-card small{
- display:block;
- color:var(--muted);
- font-size:10px;
- margin-top:6px;
+.info-box h3{font-size:17px;margin:10px 0 5px}
+.info-box p{font-size:12px;color:#a5aec1;line-height:1.9;margin:0}
+.telegram-card{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:15px;
+  padding:24px;
+  border-radius:20px;
+  border:1px solid #319bff55;
+  background:linear-gradient(120deg,#102641,#111526);
 }
-.card-arrow{
- position:absolute;
- left:17px;top:18px;
- color:#737b9a;
- font-size:18px;
+.telegram-card h3{margin:0 0 7px}
+.telegram-card p{margin:0;color:#aabbd0;font-size:12px}
+.telegram-link{
+  padding:11px 20px;
+  border-radius:30px;
+  background:#1689dc;
+  color:white;
+  font-size:12px;
+  font-weight:700;
 }
-.home-note{
- margin-top:35px;
- padding:19px 22px;
- border:1px solid #ffffff12;
- border-radius:17px;
- background:#ffffff06;
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:15px;
+.music-panel{
+  display:flex;
+  align-items:center;
+  gap:17px;
+  flex-wrap:wrap;
+  padding:22px;
+  border-radius:22px;
+  border:1px solid #a56aff55;
+  background:linear-gradient(120deg,#25183d,#111827);
 }
-.home-note span{color:var(--muted);font-size:11px}
-.home-note b{font:10px Orbitron;color:#8ddfff;letter-spacing:1px}
-.home-footer{
- text-align:center;
- margin-top:45px;
- color:#71768e;
- font:9px Orbitron;
- letter-spacing:2px;
+.music-disc{
+  width:68px;height:68px;
+  border-radius:50%;
+  object-fit:cover;
+  border:2px solid var(--violet);
+  animation:spin 9s linear infinite;
+  animation-play-state:paused;
 }
-
-/* PAGES */
-.page-container{
- width:min(1000px,92%);
- margin:auto;
- padding:35px 0 100px;
+.music-panel.playing .music-disc{animation-play-state:running}
+@keyframes spin{to{transform:rotate(360deg)}}
+.music-info{flex:1;min-width:150px}
+.music-info h3{margin:0 0 5px;font-size:15px}
+.music-info p{margin:0;color:#aab4c8;font-size:11px}
+.music-btn{
+  border:0;
+  border-radius:30px;
+  padding:11px 19px;
+  background:linear-gradient(90deg,#743ed1,#167cbb);
+  color:white;
+  font-weight:700;
+  font-size:12px;
 }
-.page-top{
- display:flex;
- align-items:center;
- justify-content:space-between;
- margin-bottom:28px;
- gap:12px;
+.location-box{
+  padding:25px;
+  border-radius:22px;
+  border:1px solid #00dfff44;
+  background:linear-gradient(130deg,#102431,#111322);
 }
+.location-box h2{
+  font:800 30px 'Orbitron',sans-serif;
+  color:var(--cyan);
+  margin:0 0 10px;
+}
+.location-box p{color:#b4c0d3;font-size:13px;line-height:2}
 .back-btn{
- border:1px solid #ffffff25;
- background:#ffffff09;
- color:#eee;
- border-radius:12px;
- padding:10px 17px;
- font-size:12px;
- transition:.25s;
+  margin-top:24px;
+  padding:11px 20px;
+  border:1px solid #ffffff25;
+  background:#ffffff08;
+  color:white;
+  border-radius:30px;
+  font-size:12px;
 }
-.back-btn:hover{border-color:var(--blue);transform:translateX(3px)}
-.page-kicker{
- font:10px Orbitron;
- color:var(--blue);
- letter-spacing:3px;
- margin-bottom:12px;
-}
-.page-title{
- font-size:clamp(30px,7vw,49px);
- font-weight:900;
- margin-bottom:25px;
-}
-.panel{
- border:1px solid #ffffff18;
- border-radius:25px;
- padding:clamp(20px,4vw,40px);
- background:linear-gradient(135deg,#191a30e8,#101827e8);
- box-shadow:0 20px 65px #0005;
-}
-.about-layout{
- display:grid;
- grid-template-columns:190px 1fr;
- gap:30px;
- align-items:center;
-}
-.about-photo{
- width:100%;
- aspect-ratio:3/4;
- object-fit:cover;
- border-radius:22px;
- border:2px solid #a855f788;
- box-shadow:0 0 35px #8b35d533;
-}
-.about-layout p{
- color:var(--muted);
- font-size:13px;
- line-height:2.2;
- margin-top:12px;
-}
-.details{margin-top:22px}
-.detail{
- display:flex;
- justify-content:space-between;
- gap:12px;
- border-bottom:1px solid #ffffff12;
- padding:12px 0;
- font-size:13px;
-}
-.detail span{color:var(--muted)}
-
-/* SOCIAL */
-.social-list{display:grid;gap:13px}
-.social-link{
- display:flex;
- justify-content:space-between;
- align-items:center;
- padding:19px 20px;
- border:1px solid #ffffff18;
- border-radius:16px;
- color:white;
- text-decoration:none;
- background:#ffffff08;
- transition:.25s;
-}
-.social-link:hover{
- border-color:var(--blue);
- transform:translateX(-5px);
- background:#35c5ff0b;
-}
-.social-link small{
- display:block;color:var(--muted);
- margin-top:4px;font-size:11px;
-}
-.social-link b{font-size:23px;color:var(--blue)}
-
-/* MUSIC */
-.music-panel{text-align:center;padding:35px 15px}
-.record{
- width:185px;height:185px;
- border-radius:50%;
- margin:0 auto 30px;
- display:grid;place-items:center;
- background:
- radial-gradient(circle,#1e2945 0 12%,#070812 13% 25%,#25203c 26% 28%,#090b17 29% 48%,#9b59ed 49% 51%,#111 52%);
- box-shadow:0 0 45px #8b35d566;
- animation:recordSpin 14s linear infinite;
-}
-.record span{
- width:54px;height:54px;
- display:grid;place-items:center;
- border-radius:50%;
- background:linear-gradient(140deg,#9b59ed,#35c5ff);
- color:white;font-size:22px;
-}
-@keyframes recordSpin{to{transform:rotate(360deg)}}
-.music-panel h2{font-size:23px}
-.music-panel p{color:var(--muted);font-size:12px;margin-top:8px}
-audio{
- width:min(440px,100%);
- margin-top:25px;
- accent-color:var(--purple);
-}
-.music-hint{
- margin:22px auto 0;
- max-width:450px;
- padding:12px;
- border:1px solid #ffffff13;
- border-radius:12px;
- color:var(--muted);
- font-size:11px;
-}
-
-/* LOCATION */
-.location-panel{text-align:center;padding:45px 20px}
-.location-symbol{
- width:90px;height:90px;
- margin:0 auto 22px;
- display:grid;place-items:center;
- border-radius:27px;
- font-size:42px;
- color:var(--blue);
- background:linear-gradient(145deg,#35c5ff20,#a855f720);
- border:1px solid #35c5ff55;
- box-shadow:0 0 35px #35c5ff22;
-}
-.location-panel h2{font-size:28px}
-.location-panel p{
- color:var(--muted);
- font-size:13px;
- margin-top:12px;
-}
-
-/* EXPERIENCE */
-.experience-grid{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:15px;
-}
-.experience-card{
- min-height:165px;
- padding:24px;
- border-radius:19px;
- border:1px solid #ffffff16;
- background:linear-gradient(145deg,#1b1b33,#101321);
-}
-.experience-card .symbol{
- font-size:27px;
- color:var(--blue);
- margin-bottom:13px;
-}
-.experience-card h3{font-size:15px}
-.experience-card p{
- color:var(--muted);
- font-size:11px;
- line-height:2;
- margin-top:7px;
-}
-
-/* MUSIC MINI PLAYER */
-.mini-player{
- position:fixed;
- bottom:17px;
- left:17px;
- z-index:40;
- display:flex;
- align-items:center;
- gap:10px;
- padding:9px 13px;
- border:1px solid #ffffff22;
- border-radius:16px;
- background:#111526eF;
- backdrop-filter:blur(18px);
- box-shadow:0 10px 35px #0008;
-}
-.mini-disc{
- width:34px;height:34px;
- border-radius:50%;
- display:grid;place-items:center;
- background:linear-gradient(145deg,#9b59ed,#35c5ff);
- animation:recordSpin 7s linear infinite;
-}
-.mini-info{min-width:95px}
-.mini-info strong{display:block;font-size:10px}
-.mini-info small{display:block;color:var(--muted);font-size:9px}
-.mini-toggle{
- width:34px;height:34px;
- border:1px solid #ffffff22;
- border-radius:50%;
- color:white;
- background:#ffffff0b;
-}
-
-/* BOTTOM NAV */
 .bottom-nav{
- display:none;
- position:fixed;
- bottom:0;left:0;right:0;
- z-index:35;
- padding:9px 7px calc(9px + env(safe-area-inset-bottom));
- background:#090b18ed;
- border-top:1px solid #ffffff18;
- backdrop-filter:blur(20px);
- grid-template-columns:repeat(5,1fr);
+  position:fixed;
+  z-index:30;
+  bottom:14px;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  gap:5px;
+  padding:7px;
+  border:1px solid #ffffff20;
+  background:#10131deF;
+  backdrop-filter:blur(18px);
+  border-radius:50px;
+  box-shadow:0 12px 35px #0009;
+  max-width:94%;
 }
 .bottom-nav button{
- border:0;background:transparent;
- color:#858ba5;
- font-size:9px;
- display:flex;
- flex-direction:column;
- align-items:center;
- gap:4px;
- padding:4px 1px;
+  border:0;
+  background:transparent;
+  color:#9da8bd;
+  border-radius:30px;
+  padding:10px 14px;
+  font-size:11px;
+  white-space:nowrap;
+  transition:.25s;
 }
-.bottom-nav button span{font-size:19px}
-.bottom-nav button.active{color:var(--blue)}
-
-/* RESPONSIVE */
-@media(max-width:760px){
- header{height:66px}
- .hero{
-  grid-template-columns:1fr;
+.bottom-nav button.active{
+  color:#061016;
+  background:linear-gradient(90deg,var(--cyan),#8aabff);
+  font-weight:800;
+}
+footer{
   text-align:center;
-  gap:35px;
- }
- .hero-photos{grid-row:1}
- .hero-photo{max-width:175px}
- .hero-desc{margin-right:auto;margin-left:auto}
- .hero-actions{justify-content:center}
- .nav-grid{grid-template-columns:repeat(2,1fr)}
- .nav-card{min-height:140px}
- .about-layout{grid-template-columns:1fr;text-align:center}
- .about-photo{width:155px;margin:auto}
- .bottom-nav{display:grid}
- .container{padding-bottom:105px}
- .page-container{padding-bottom:110px}
- .mini-player{bottom:77px;left:12px}
- .intro-foot{bottom:82px}
+  color:#707b91;
+  font:10px 'Space Grotesk',sans-serif;
+  letter-spacing:1px;
+  padding:35px 0 15px;
 }
-@media(max-width:420px){
- .intro-photo{width:39vw}
- .intro-photos{gap:10px}
- .intro-title{letter-spacing:1px}
- .hero-photo{max-width:145px}
- .nav-card{padding:16px 14px}
- .home-note{align-items:flex-start;flex-direction:column}
- .experience-grid{grid-template-columns:1fr}
+footer span{color:#a4b1c9}
+@media(max-width:650px){
+  .hero{padding:22px;flex-direction:column;align-items:flex-start}
+  .hero-photos{align-self:center;margin-top:12px}
+  .hero-photos img{width:38vw;height:48vw;max-height:210px}
+  .quick-grid{grid-template-columns:1fr 1fr}
+  .info-grid{grid-template-columns:1fr}
+  .top-status{font-size:9px}
+  .bottom-nav{width:95%;justify-content:space-around}
+  .bottom-nav button{padding:10px 9px;font-size:10px}
 }
-@media(prefers-reduced-motion:reduce){
- *,*:before,*:after{
-  animation-duration:.01ms!important;
-  animation-iteration-count:1!important;
-  scroll-behavior:auto!important;
- }
+@media(max-width:380px){
+  .intro-photos img{width:95px;height:115px}
+  .quick-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
 
 <body>
-<div class="ambient a"></div>
-<div class="ambient b"></div>
-<div class="noise"></div>
+
+<div class="glow one"></div>
+<div class="glow two"></div>
 
 <!-- INTRO -->
-<section id="intro" class="screen active">
- <div class="sky"></div>
- <div class="stars"></div>
+<section id="intro">
+  <div class="intro-grid"></div>
+  <div class="orb a"></div>
+  <div class="orb b"></div>
 
- <div class="city">
-  <div class="building" style="--h:48%"></div>
-  <div class="building" style="--h:73%"></div>
-  <div class="building" style="--h:57%"></div>
-  <div class="building" style="--h:90%"></div>
-  <div class="building" style="--h:65%"></div>
-  <div class="building" style="--h:79%"></div>
-  <div class="building" style="--h:53%"></div>
-  <div class="building" style="--h:69%"></div>
- </div>
+  <div class="intro-content">
+    <div class="status"><i></i> SYSTEM INITIALIZING</div>
 
- <div class="intro-content">
-  <div class="intro-tag">
-   <span class="status-dot"></span>
-   DIGITAL EXPERIENCE / 2026
+    <h1 class="intro-title">SPORTR</h1>
+    <div class="intro-sub">A PERSONAL DIGITAL EXPERIENCE</div>
+
+    <div class="intro-photos">
+      <img src="IMG_20261213_213009_248.jpg" alt="SPORTR photo one">
+      <img src="IMG_20261213_213005_630.jpg" alt="SPORTR photo two">
+    </div>
+
+    <div class="loading-label">
+      <span>LOADING EXPERIENCE</span>
+      <span>PLEASE WAIT</span>
+    </div>
+
+    <div class="loading-track">
+      <div class="loading-fill" id="loadingFill"></div>
+    </div>
+
+    <div class="percent" id="percent">1%</div>
+
+    <button class="start-btn" id="startBtn" disabled>
+      ENTER EXPERIENCE
+    </button>
   </div>
 
-  <h1 class="intro-title">SPORTR</h1>
-  <p class="intro-sub">WELCOME TO MY UNIVERSE</p>
-
-  <div class="intro-photos">
-   <div class="intro-photo">
-    <img src="IMG_20261213_213009_248.jpg" alt="SPORTR portrait one">
-   </div>
-   <div class="intro-photo">
-    <img src="IMG_20261213_213005_630.jpg" alt="SPORTR portrait two">
-   </div>
-  </div>
-
-  <div class="intro-line"></div>
-  <button class="start-button" onclick="startExperience()">
-   ENTER THE UNIVERSE&nbsp; ↗
-  </button>
- </div>
-
- <div class="intro-foot">DESIGNED BY DOLLAR · @rrrrrux</div>
+  <div class="intro-credit">DEVELOPED BY DOLLAR · @rrrrrux</div>
 </section>
 
+<!-- AUDIO -->
+<audio id="song" preload="auto" loop>
+  <source src="اوكسجين%20-%20ضلمه%20ودرب%20عاثور_1795812643.m4a" type="audio/mp4">
+</audio>
+
+<!-- APP -->
+<div id="app">
+
+<header class="topbar">
+  <div class="brand">SPOR<span>TR</span></div>
+  <div class="top-status"><b>●</b> SYSTEM ONLINE</div>
+</header>
+
+<main>
+
 <!-- HOME -->
-<section id="home" class="screen">
- <header>
-  <div class="logo">SPOR<span>TR.</span></div>
-  <div class="header-profile">
-   <div>
-    <div class="header-state">● ONLINE</div>
-    <span>PERSONAL UNIVERSE</span>
-   </div>
-   <img src="IMG_20261213_213009_248.jpg" alt="SPORTR">
+<section class="page active" id="home">
+  <div class="hero">
+    <div class="hero-text">
+      <div class="eyebrow">WELCOME TO MY WORLD</div>
+      <h1>HELLO<br><span>SPORTR.</span></h1>
+      <p>
+        عالم خاص، تفاصيل مختلفة، وشخصية ما تشبه غيرها.
+        اكتشف المزيد عن حسين من خلال هذه التجربة.
+      </p>
+    </div>
+
+    <div class="hero-photos">
+      <img src="IMG_20261213_213009_248.jpg" alt="Hussein">
+      <img src="IMG_20261213_213005_630.jpg" alt="SPORTR">
+    </div>
   </div>
- </header>
-
- <main class="container">
-  <section class="hero">
-   <div class="hero-text">
-    <div class="eyebrow">WELCOME TO MY WORLD</div>
-    <h1>HELLO,<br>I'M <span class="gradient-text">SPORTR</span></h1>
-    <p class="hero-desc">
-     أهلاً بك بعالمي الخاص. مساحة رقمية تجمع شخصيتي،
-     لحظاتي، اهتماماتي والموسيقى التي أحبها.
-    </p>
-    <div class="hero-actions">
-     <button class="primary-btn" onclick="openPage('about')">اكتشف شخصيتي ↗</button>
-     <button class="secondary-btn" onclick="openPage('social')">تواصل معي</button>
-    </div>
-   </div>
-
-   <div class="hero-photos">
-    <div class="hero-photo">
-     <img src="IMG_20261213_213009_248.jpg" alt="SPORTR photo one">
-     <span class="photo-number">PORTRAIT / 01</span>
-    </div>
-    <div class="hero-photo">
-     <img src="IMG_20261213_213005_630.jpg" alt="SPORTR photo two">
-     <span class="photo-number">PORTRAIT / 02</span>
-    </div>
-   </div>
-  </section>
 
   <div class="section-heading">
-   <h2>استكشف عالمي</h2>
-   <small>EXPLORE THE UNIVERSE</small>
+    <h2>استكشف العالم</h2>
+    <small>EXPLORE</small>
   </div>
 
-  <div class="nav-grid">
-   <button class="nav-card" style="--tone:#b36bff" onclick="openPage('about')">
-    <span class="card-arrow">↗</span>
-    <span class="card-icon">✦</span>
-    <strong>من أنا؟</strong>
-    <small>تعرف على شخصيتي</small>
-   </button>
+  <div class="quick-grid">
+    <button class="quick-card" onclick="openPage('about')">
+      <div class="quick-icon">✦</div>
+      <h3>من أنا؟</h3>
+      <p>تعرف على حسين وتفاصيله.</p>
+    </button>
 
-   <button class="nav-card" style="--tone:#35c5ff" onclick="openPage('social')">
-    <span class="card-arrow">↗</span>
-    <span class="card-icon">◎</span>
-    <strong>حساباتي</strong>
-    <small>روابط التواصل</small>
-   </button>
+    <button class="quick-card" onclick="openPage('social')">
+      <div class="quick-icon">⌁</div>
+      <h3>التواصل</h3>
+      <p>الحسابات وروابط التواصل.</p>
+    </button>
 
-   <button class="nav-card" style="--tone:#ec70c4" onclick="openPage('music')">
-    <span class="card-arrow">↗</span>
-    <span class="card-icon">♫</span>
-    <strong>الموسيقى</strong>
-    <small>أغنيتي المفضلة</small>
-   </button>
+    <button class="quick-card" onclick="openPage('music')">
+      <div class="quick-icon">♫</div>
+      <h3>أغنيتي</h3>
+      <p>الموسيقى المفضلة لدي.</p>
+    </button>
 
-   <button class="nav-card" style="--tone:#69aaff" onclick="openPage('location')">
-    <span class="card-arrow">↗</span>
-    <span class="card-icon">⌖</span>
-    <strong>موقعي</strong>
-    <small>من أين أنا؟</small>
-   </button>
+    <button class="quick-card" onclick="openPage('location')">
+      <div class="quick-icon">◎</div>
+      <h3>موقعي</h3>
+      <p>المكان الذي أنتمي إليه.</p>
+    </button>
+
+    <button class="quick-card" onclick="openPage('photos')">
+      <div class="quick-icon">▧</div>
+      <h3>الصور</h3>
+      <p>لقطات من عالمي.</p>
+    </button>
+
+    <button class="quick-card" onclick="openPage('about')">
+      <div class="quick-icon">↗</div>
+      <h3>اكتشفني</h3>
+      <p>تفاصيل أكثر عن شخصيتي.</p>
+    </button>
   </div>
-
-  <div class="home-note">
-   <span>كل تفصيلة هنا جزء من عالمي الخاص.</span>
-   <b>SPORTR / DIGITAL IDENTITY</b>
-  </div>
-
-  <div class="home-footer">SPORTR · BEYOND THE ORDINARY</div>
- </main>
 </section>
 
 <!-- ABOUT -->
-<section id="about" class="screen">
- <header>
-  <div class="logo">SPOR<span>TR.</span></div>
-  <div class="header-profile">PERSONAL PROFILE</div>
- </header>
-
- <main class="page-container">
-  <div class="page-top">
-   <div class="page-kicker">01 / PERSONAL IDENTITY</div>
-   <button class="back-btn" onclick="openPage('home')">← الرئيسية</button>
+<section class="page" id="about">
+  <div class="page-banner">
+    <div class="eyebrow">01 / PERSONAL PROFILE</div>
+    <h1>ABOUT ME</h1>
+    <p>كل شخص عنده قصة، وهذه بعض التفاصيل عن صاحب هذا العالم.</p>
   </div>
 
-  <h1 class="page-title">من أنا؟</h1>
-
-  <div class="panel about-layout">
-   <img class="about-photo" src="IMG_20261213_213005_630.jpg" alt="حسين">
-   <div>
-    <div class="eyebrow">GET TO KNOW ME</div>
-    <h2 style="font-size:30px">
-     حسين <span class="gradient-text">SPORTR</span>
-    </h2>
-    <p>
-     أهلاً بك في مساحتي الخاصة. هنا أشارك بعض التفاصيل
-     واللحظات والأشياء التي أحبها.
-    </p>
-
-    <div class="details">
-     <div class="detail"><span>الاسم</span><strong>حسين</strong></div>
-     <div class="detail"><span>اللقب</span><strong>SPORTR</strong></div>
-     <div class="detail"><span>العمر</span><strong>19</strong></div>
-     <div class="detail"><span>الموقع</span><strong>الأهوازي، خوزستان</strong></div>
+  <div class="info-grid">
+    <div class="info-box">
+      <small>FULL NAME</small>
+      <h3>حسين</h3>
+      <p>الاسم الشخصي.</p>
     </div>
-   </div>
+
+    <div class="info-box">
+      <small>NICKNAME</small>
+      <h3>SPORTR</h3>
+      <p>الاسم الذي يعرفني به الآخرون.</p>
+    </div>
+
+    <div class="info-box">
+      <small>AGE</small>
+      <h3>19</h3>
+      <p>العمر.</p>
+    </div>
+
+    <div class="info-box">
+      <small>IDENTITY</small>
+      <h3>الأهوازي</h3>
+      <p>خوزستان.</p>
+    </div>
   </div>
- </main>
+
+  <button class="back-btn" onclick="openPage('home')">← العودة للرئيسية</button>
 </section>
 
 <!-- SOCIAL -->
-<section id="social" class="screen">
- <header>
-  <div class="logo">SPOR<span>TR.</span></div>
-  <div class="header-profile">CONNECTIONS</div>
- </header>
-
- <main class="page-container">
-  <div class="page-top">
-   <div class="page-kicker">02 / CONNECT WITH ME</div>
-   <button class="back-btn" onclick="openPage('home')">← الرئيسية</button>
+<section class="page" id="social">
+  <div class="page-banner">
+    <div class="eyebrow">02 / CONNECT</div>
+    <h1>LET'S CONNECT</h1>
+    <p>تواصل معي من خلال حسابي الرسمي.</p>
   </div>
 
-  <h1 class="page-title">حساباتي</h1>
-
-  <div class="panel social-list">
-   <a class="social-link" href="https://t.me/dg_5n" target="_blank" rel="noopener">
+  <div class="telegram-card">
     <div>
-     <strong>Telegram</strong>
-     <small>@dg_5n</small>
+      <h3>TELEGRAM</h3>
+      <p>@dg_5n</p>
     </div>
-    <b>↗</b>
-   </a>
+    <a class="telegram-link" href="https://t.me/dg_5n" target="_blank" rel="noopener">
+      OPEN PROFILE ↗
+    </a>
   </div>
- </main>
+
+  <button class="back-btn" onclick="openPage('home')">← العودة للرئيسية</button>
 </section>
 
 <!-- MUSIC -->
-<section id="music" class="screen">
- <header>
-  <div class="logo">SPOR<span>TR.</span></div>
-  <div class="header-profile">SOUND EXPERIENCE</div>
- </header>
-
- <main class="page-container">
-  <div class="page-top">
-   <div class="page-kicker">03 / MY SOUNDTRACK</div>
-   <button class="back-btn" onclick="openPage('home')">← الرئيسية</button>
+<section class="page" id="music">
+  <div class="page-banner">
+    <div class="eyebrow">03 / MY SOUNDTRACK</div>
+    <h1>MY MUSIC</h1>
+    <p>لكل شخص أغنية تحمل له إحساساً مختلفاً.</p>
   </div>
 
-  <h1 class="page-title">أغنيتي المفضلة</h1>
+  <div class="music-panel" id="musicPanel">
+    <img class="music-disc" src="IMG_20261213_213009_248.jpg" alt="Music cover">
 
-  <div class="panel music-panel">
-   <div class="record"><span>♫</span></div>
-   <div class="eyebrow">MY FAVORITE TRACK</div>
-   <h2>ضلمة ودرب عاثور</h2>
-   <p>OXYGEN</p>
+    <div class="music-info">
+      <h3>ضلمة ودرب عاثور</h3>
+      <p>OXYGEN · MY FAVORITE SONG</p>
+    </div>
 
-   <audio id="song" controls preload="metadata">
-    <source src="اوكسجين%20-%20ضلمه%20ودرب%20عاثور_1795812643.m4a" type="audio/mp4">
-    <source src="OXYGEN%20-%20ضلمه%20ودرب%20عاثور_1795812643.m4a" type="audio/mp4">
-    متصفحك لا يدعم تشغيل هذا الملف.
-   </audio>
-
-   <div class="music-hint">
-    الموسيقى جزء من هذه التجربة. يمكنك التحكم بالتشغيل والصوت من هنا.
-   </div>
+    <button class="music-btn" id="musicBtn" onclick="toggleMusic()">
+      ▶ تشغيل
+    </button>
   </div>
- </main>
+
+  <button class="back-btn" onclick="openPage('home')">← العودة للرئيسية</button>
 </section>
 
 <!-- LOCATION -->
-<section id="location" class="screen">
- <header>
-  <div class="logo">SPOR<span>TR.</span></div>
-  <div class="header-profile">MY LOCATION</div>
- </header>
-
- <main class="page-container">
-  <div class="page-top">
-   <div class="page-kicker">04 / MY LOCATION</div>
-   <button class="back-btn" onclick="openPage('home')">← الرئيسية</button>
+<section class="page" id="location">
+  <div class="page-banner">
+    <div class="eyebrow">04 / MY LOCATION</div>
+    <h1>MY PLACE</h1>
+    <p>المكان الذي أنتمي إليه.</p>
   </div>
 
-  <h1 class="page-title">موقعي</h1>
-
-  <div class="panel location-panel">
-   <div class="location-symbol">⌖</div>
-   <div class="eyebrow">BASED IN</div>
-   <h2>الأهوازي، خوزستان</h2>
-   <p>هنا تبدأ حكايتي.</p>
+  <div class="location-box">
+    <h2>AHVAZ</h2>
+    <p>
+      الأهوازي، خوزستان<br>
+      LOCATION · IRAN
+    </p>
   </div>
- </main>
+
+  <button class="back-btn" onclick="openPage('home')">← العودة للرئيسية</button>
 </section>
 
-<!-- EXTRA EXPERIENCE -->
-<section id="experience" class="screen">
- <header>
-  <div class="logo">SPOR<span>TR.</span></div>
-  <div class="header-profile">DIGITAL EXPERIENCE</div>
- </header>
-
- <main class="page-container">
-  <div class="page-top">
-   <div class="page-kicker">05 / THE EXPERIENCE</div>
-   <button class="back-btn" onclick="openPage('home')">← الرئيسية</button>
+<!-- PHOTOS -->
+<section class="page" id="photos">
+  <div class="page-banner">
+    <div class="eyebrow">05 / PERSONAL MOMENTS</div>
+    <h1>MY MOMENTS</h1>
+    <p>صور مختارة من عالم SPORTR.</p>
   </div>
 
-  <h1 class="page-title">داخل عالمي</h1>
-
-  <div class="experience-grid">
-   <div class="experience-card">
-    <div class="symbol">✧</div>
-    <h3>MY IDENTITY</h3>
-    <p>مساحتي الخاصة وهويتي الرقمية.</p>
-   </div>
-   <div class="experience-card">
-    <div class="symbol">♫</div>
-    <h3>MY SOUND</h3>
-    <p>الأصوات والأغاني التي أحبها.</p>
-   </div>
-   <div class="experience-card">
-    <div class="symbol">◈</div>
-    <h3>MY SPACE</h3>
-    <p>عالم رقمي بتفاصيله الخاصة.</p>
-   </div>
-   <div class="experience-card">
-    <div class="symbol">∞</div>
-    <h3>BEYOND</h3>
-    <p>تجربة مختلفة تتجاوز الشكل التقليدي.</p>
-   </div>
+  <div class="hero-photos" style="justify-content:center;flex-wrap:wrap">
+    <img src="IMG_20261213_213009_248.jpg" alt="SPORTR photo">
+    <img src="IMG_20261213_213005_630.jpg" alt="SPORTR photo">
   </div>
- </main>
+
+  <button class="back-btn" onclick="openPage('home')">← العودة للرئيسية</button>
 </section>
 
-<!-- MINI PLAYER -->
-<div class="mini-player" id="miniPlayer" hidden>
- <div class="mini-disc">♫</div>
- <div class="mini-info">
-  <strong>ضلمة ودرب عاثور</strong>
-  <small>OXYGEN</small>
- </div>
- <button class="mini-toggle" id="miniToggle" aria-label="تشغيل أو إيقاف الموسيقى">Ⅱ</button>
-</div>
+<footer>
+  <span>SPORTR</span> · PERSONAL EXPERIENCE · 2026
+  <br><br>
+  DEVELOPED BY DOLLAR · @rrrrrux
+</footer>
 
-<!-- MOBILE NAV -->
-<nav class="bottom-nav" id="bottomNav" aria-label="التنقل">
- <button data-page="home" class="active" onclick="openPage('home')">
-  <span>⌂</span>الرئيسية
- </button>
- <button data-page="about" onclick="openPage('about')">
-  <span>✦</span>من أنا
- </button>
- <button data-page="social" onclick="openPage('social')">
-  <span>◎</span>حساباتي
- </button>
- <button data-page="music" onclick="openPage('music')">
-  <span>♫</span>الموسيقى
- </button>
- <button data-page="location" onclick="openPage('location')">
-  <span>⌖</span>موقعي
- </button>
+</main>
+
+<nav class="bottom-nav">
+  <button class="active" data-page="home" onclick="openPage('home')">الرئيسية</button>
+  <button data-page="about" onclick="openPage('about')">عني</button>
+  <button data-page="social" onclick="openPage('social')">التواصل</button>
+  <button data-page="music" onclick="openPage('music')">الموسيقى</button>
+  <button data-page="location" onclick="openPage('location')">الموقع</button>
 </nav>
 
+</div>
+
 <script>
-const screens = document.querySelectorAll('.screen');
+const intro = document.getElementById('intro');
+const app = document.getElementById('app');
+const loadingFill = document.getElementById('loadingFill');
+const percent = document.getElementById('percent');
+const startBtn = document.getElementById('startBtn');
 const song = document.getElementById('song');
-const miniPlayer = document.getElementById('miniPlayer');
-const miniToggle = document.getElementById('miniToggle');
+const musicBtn = document.getElementById('musicBtn');
+const musicPanel = document.getElementById('musicPanel');
 
-let experienceStarted = false;
+let progress = 1;
+let entered = false;
 
-function showScreen(id){
- screens.forEach(screen => screen.classList.remove('active'));
+const loadingTimer = setInterval(() => {
+  if(progress < 100){
+    progress++;
+    loadingFill.style.width = progress + '%';
+    percent.textContent = progress + '%';
+  }else{
+    clearInterval(loadingTimer);
+    percent.textContent = '100%';
+    startBtn.disabled = false;
+    startBtn.textContent = 'ENTER EXPERIENCE';
+  }
+}, 45);
 
- const page = document.getElementById(id);
- if(!page) return;
-
- page.classList.add('active');
-
- document.querySelectorAll('.bottom-nav button').forEach(button => {
-  button.classList.toggle('active', button.dataset.page === id);
- });
-
- window.scrollTo({top:0,behavior:'instant'});
-}
+startBtn.addEventListener('click', startExperience);
 
 function startExperience(){
- if(experienceStarted) return;
+  if(entered) return;
+  entered = true;
 
- experienceStarted = true;
- showScreen('home');
+  intro.classList.add('hide');
+  app.classList.add('ready');
 
- miniPlayer.hidden = false;
-
- // تشغيل الأغنية يبدأ بعد ضغطة المستخدم.
- song.play().then(() => {
-  miniToggle.textContent = 'Ⅱ';
- }).catch(() => {
-  miniToggle.textContent = '▶';
- });
-}
-
-function openPage(id){
- if(id === 'intro') return;
-
- // لا توجد أي عودة تلقائية إلى شاشة البداية.
- if(!experienceStarted){
-  experienceStarted = true;
-  miniPlayer.hidden = false;
- }
-
- showScreen(id);
-}
-
-miniToggle.addEventListener('click', () => {
- if(song.paused){
   song.play().then(() => {
-   miniToggle.textContent = 'Ⅱ';
+    updateMusicUI();
   }).catch(() => {
-   miniToggle.textContent = '▶';
+    musicBtn.textContent = '▶ تشغيل';
   });
- }else{
-  song.pause();
-  miniToggle.textContent = '▶';
- }
-});
+}
 
-song.addEventListener('play', () => {
- miniToggle.textContent = 'Ⅱ';
-});
+function openPage(pageId){
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.remove('active');
+  });
 
-song.addEventListener('pause', () => {
- miniToggle.textContent = '▶';
-});
+  const target = document.getElementById(pageId);
+  if(target){
+    target.classList.add('active');
+  }
 
-song.addEventListener('ended', () => {
- miniToggle.textContent = '▶';
-});
+  document.querySelectorAll('.bottom-nav button').forEach(button => {
+    button.classList.toggle('active', button.dataset.page === pageId);
+  });
 
-// إظهار الواجهة الرئيسية فقط بعد الضغط على زر الدخول.
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function toggleMusic(){
+  if(song.paused){
+    song.play().then(updateMusicUI).catch(() => {
+      musicBtn.textContent = 'تعذر التشغيل';
+    });
+  }else{
+    song.pause();
+    updateMusicUI();
+  }
+}
+
+function updateMusicUI(){
+  const playing = !song.paused;
+  musicBtn.textContent = playing ? 'Ⅱ إيقاف' : '▶ تشغيل';
+  musicPanel.classList.toggle('playing', playing);
+}
+
+song.addEventListener('play', updateMusicUI);
+song.addEventListener('pause', updateMusicUI);
 </script>
+
 </body>
 </html>
